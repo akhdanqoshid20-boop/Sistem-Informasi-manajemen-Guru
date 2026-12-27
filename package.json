@@ -11,7 +11,9 @@
     "test": "vitest run --project unit",
     "test:db": "vitest run --project integration",
     "test:e2e": "playwright test",
-    "db:types": "supabase gen types typescript --local > types/database.ts"
+    "db:types": "supabase gen types typescript --local > types/database.ts",
+    "cadangkan": "node scripts/cadangan.mjs simpan",
+    "pulihkan": "node scripts/cadangan.mjs pulihkan"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
@@ -41,11 +43,13 @@
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22.20.8",
     "@types/papaparse": "^5.5.3",
+    "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "pg": "^8.23.1",
     "supabase": "^3.8.0",
     "tailwindcss": "4.3.3",
     "tw-animate-css": "^1.5.0",

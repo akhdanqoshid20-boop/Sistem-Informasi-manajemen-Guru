@@ -54,7 +54,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   return (
     <>
       <PageHeader
-        title={`Halo, ${profile.full_name.split(" ")[0]}`}
+        title={`Halo, ${profile.full_name}`}
         description={`${formatDate(day, "day")}. Semester ${semester.name}, tahun ajaran ${year.name}.`}
         actions={<Button asChild variant="accent"><Link href="/absensi"><ScanQrCode /> Mulai absensi</Link></Button>}
       />

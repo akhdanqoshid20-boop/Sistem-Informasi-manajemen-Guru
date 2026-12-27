@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { unwrap } from "@/lib/errors";
+import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { todayIn } from "@/utils/format";
 
@@ -18,7 +19,11 @@ export const month = (p: Params, k: string) => (/^\d{4}-(0[1-9]|1[0-2])$/.test(s
 export const pageNumber = (p: Params) => Math.min(100000, Math.max(1, Number.parseInt(str(p, "hal"), 10) || 1));
 export const isUuid = (v: string) => UUID.test(v);
 
-export const getSchool = cache(async () => unwrap(await (await createClient()).from("schools").select("*").single()));
+/** RLS menyembunyikan sekolah dari akun yang belum aktif, jadi statusnya diperiksa lebih dulu. */
+export const getSchool = cache(async () => {
+  await requireProfile();
+  return unwrap(await (await createClient()).from("schools").select("*").single());
+});
 export const getToday = cache(async () => todayIn((await getSchool()).timezone));
 
 export const getYears = cache(async () =>
