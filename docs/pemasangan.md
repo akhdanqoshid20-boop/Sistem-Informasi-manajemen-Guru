@@ -75,7 +75,7 @@ Layar persetujuan Google akan menampilkan alamat `<project-ref>.supabase.co`. It
 
 ## 5. Kode di GitHub
 
-Kodenya sudah ada di repository ini, jadi tidak ada yang perlu dibuat. Dua kebiasaan penting:
+Kodenya sudah ada di repository ini, jadi tidak ada yang perlu dibuat. Repository ini **publik**, artinya siapa pun bisa membaca isinya. Tidak ada rahasia di dalamnya, dan jangan pernah mengunggah data siswa ke sini. Kalau ingin menutupnya, buka **Settings > General > Change visibility**. Dua kebiasaan penting:
 
 - File `.env.local`, `.env.cadangan`, dan folder `backup/` sudah diabaikan Git. Jangan dipaksa masuk.
 - Setiap perubahan di branch `main` otomatis dipasang ulang oleh Vercel.
@@ -127,7 +127,7 @@ select private.jadikan_admin('email-anda@gmail.com');
 
 Perintah ini bisa dijalankan sebelum atau sesudah login pertama. Hanya orang yang bisa masuk ke dashboard Supabase Anda yang dapat menjalankannya, jadi tidak ada jalan menjadi admin dari dalam aplikasi tanpa diangkat admin lain.
 
-Buka alamat aplikasi, klik **Masuk dengan Google**, dan Anda akan sampai di dashboard. Lanjutkan ke [Mulai memakai](pemakaian.md).
+Buka alamat aplikasi, klik **Lanjutkan dengan Google**, dan Anda akan sampai di dashboard. Lanjutkan ke [Mulai memakai](pemakaian.md).
 
 ## Kalau ada yang tidak jalan
 
