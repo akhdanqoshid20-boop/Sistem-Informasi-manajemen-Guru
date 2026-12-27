@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "db:types": "supabase gen types typescript --local > types/database.ts",
     "cadangkan": "node scripts/cadangan.mjs simpan",
-    "pulihkan": "node scripts/cadangan.mjs pulihkan"
+    "pulihkan": "node scripts/cadangan.mjs pulihkan",
+    "paket": "node scripts/paket-hosting.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",

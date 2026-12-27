@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Hanya untuk paket hosting sendiri (npm run paket). Vercel tidak memakainya.
+  output: process.env.PAKET_HOSTING ? "standalone" : undefined,
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },

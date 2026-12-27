@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "paket/**",
+    "hosting/**", // CommonJS murni, dijalankan langsung oleh hosting
   ]),
 ]);
 

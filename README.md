@@ -20,6 +20,7 @@ Baru pertama kali memasang? Ikuti [panduan pemasangan](docs/pemasangan.md) dari 
 | Panduan | Isinya |
 | --- | --- |
 | [Pemasangan](docs/pemasangan.md) | Supabase, Google OAuth, GitHub, Vercel, admin pertama |
+| [Domain dan hosting sendiri](docs/hosting-domain.md) | Paket ZIP untuk cPanel atau VPS yang mendukung Node.js |
 | [Mulai memakai](docs/pemakaian.md) | Urutan mengisi data sampai absensi dan nilai berjalan |
 | [Cadangan dan pemulihan](docs/backup-restore.md) | Menyimpan salinan data dan memulihkannya |
 | [Batas paket gratis](docs/batas-gratis.md) | Kuota Supabase dan Vercel, dan kapan perlu membayar |
@@ -68,4 +69,5 @@ tests/          unit, integration, e2e
 | `npm run lint` dan `npm run typecheck` | Memeriksa kode |
 | `npm test` | Tes perhitungan |
 | `npm run test:db` dan `npm run test:e2e` | Tes keamanan database dan alur lengkap |
+| `npm run paket` | Membuat paket siap unggah untuk hosting Node.js |
 | `npm run cadangkan` dan `npm run pulihkan` | Cadangan dan pemulihan data |
