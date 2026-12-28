@@ -29,10 +29,10 @@ Pilih **satu** cara saja.
 
 **Cara A, lewat browser.** Buka **SQL Editor**, lalu untuk setiap file di bawah: salin seluruh isinya, tempel, klik **Run**, dan pastikan muncul "Success" sebelum lanjut. Urutannya tidak boleh tertukar.
 
-1. [`20261227000100_skema_dasar.sql`](../supabase/migrations/20261227000100_skema_dasar.sql)
-2. [`20261227000200_fungsi_akses_dan_trigger.sql`](../supabase/migrations/20261227000200_fungsi_akses_dan_trigger.sql)
-3. [`20261227000300_rls_dan_hak_akses.sql`](../supabase/migrations/20261227000300_rls_dan_hak_akses.sql)
-4. [`20261227000400_fungsi_bisnis.sql`](../supabase/migrations/20261227000400_fungsi_bisnis.sql)
+1. [`20261228042852_skema_dasar.sql`](../supabase/migrations/20261228042852_skema_dasar.sql)
+2. [`20261228042947_fungsi_akses_dan_trigger.sql`](../supabase/migrations/20261228042947_fungsi_akses_dan_trigger.sql)
+3. [`20261228042951_rls_dan_hak_akses.sql`](../supabase/migrations/20261228042951_rls_dan_hak_akses.sql)
+4. [`20261228043544_fungsi_bisnis.sql`](../supabase/migrations/20261228043544_fungsi_bisnis.sql)
 
 Di GitHub, buka filenya lalu klik ikon salin di kanan atas kode. Kalau Supabase memperingatkan bahwa query ini "destructive", itu wajar karena skripnya mengatur ulang hak akses. Jalankan hanya pada proyek yang baru dan kosong.
 
