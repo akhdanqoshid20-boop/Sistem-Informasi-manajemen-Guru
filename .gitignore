@@ -49,3 +49,5 @@ supabase/.temp/
 supabase/.branches/
 /backup/
 /paket/
+/paket-lokal/
+/Data SIM GURU/

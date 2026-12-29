@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { chromium, expect, test, type BrowserContext, type Page } from "@playwright/test";
 import ExcelJS from "exceljs";
 import { createUser, sql } from "../integration/helpers";
-import { loginAs, qrVideo } from "./support";
+import { BASE, loginAs, qrVideo } from "./support";
 
 // Seluruh alur lewat antarmuka, dari database kosong: jalankan `supabase db reset` dulu.
 test.describe.configure({ mode: "serial" });
@@ -31,6 +31,7 @@ test.beforeAll(async ({ browser }) => {
 });
 
 test("pengunjung dialihkan ke login dan tombol Google mengarah ke Supabase Auth", async ({ page }) => {
+  test.skip(process.env.UJI_LOKAL === "1", "Versi komputer memakai kata sandi: tests/lokal/masuk.spec.ts");
   await page.goto("/siswa?hal=2");
   await expect(page).toHaveURL(/\/login\?next=%2Fsiswa%3Fhal%3D2/);
   await shot(page, "01-login");
@@ -166,7 +167,7 @@ test("absensi lewat kamera: berhasil, kelas lain ditolak, tampil langsung di per
     channel: process.env.PW_CHANNEL,
     args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${process.cwd()}/${TMP}/kamera.y4m`],
   });
-  const ctx = await browser.newContext({ baseURL: "http://127.0.0.1:3000", viewport: { width: 1366, height: 860 }, permissions: ["camera"] });
+  const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 1366, height: 860 }, permissions: ["camera"] });
   await loginAs(ctx, "guru@e2e.test");
   const p = await ctx.newPage(); watch(p);
   await p.goto("/absensi");
@@ -216,7 +217,7 @@ test("absensi lewat kamera: berhasil, kelas lain ditolak, tampil langsung di per
 test("absensi dengan konfirmasi wajah", async () => {
   // Payload dikirim oleh kamera palsu yang sama.
   const browser = await chromium.launch({ channel: process.env.PW_CHANNEL, args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${process.cwd()}/${TMP}/kamera.y4m`] });
-  const ctx = await browser.newContext({ baseURL: "http://127.0.0.1:3000", viewport: { width: 390, height: 844 }, permissions: ["camera"] });
+  const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 390, height: 844 }, permissions: ["camera"] });
   await loginAs(ctx, "guru@e2e.test");
   const p = await ctx.newPage(); watch(p);
   await p.goto("/absensi");

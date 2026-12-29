@@ -4,6 +4,8 @@ Sistem Informasi Manajemen Guru: absensi siswa dengan kartu QR, data siswa dan k
 
 Baru pertama kali memasang? Ikuti [panduan pemasangan](docs/pemasangan.md) dari atas ke bawah. Anda tidak perlu menulis kode.
 
+Mau tanpa internet? Ada [versi komputer](docs/versi-komputer.md): jalan di satu laptop Windows, dan datanya tersimpan otomatis di file Excel.
+
 ## Yang bisa dilakukan
 
 - **Login Google** dengan persetujuan administrator. Akun baru tidak pernah otomatis mendapat akses, apalagi menjadi admin.
@@ -21,6 +23,7 @@ Baru pertama kali memasang? Ikuti [panduan pemasangan](docs/pemasangan.md) dari 
 | --- | --- |
 | [Pemasangan](docs/pemasangan.md) | Supabase, Google OAuth, GitHub, Vercel, admin pertama |
 | [Domain dan hosting sendiri](docs/hosting-domain.md) | Paket ZIP untuk cPanel atau VPS yang mendukung Node.js |
+| [Versi komputer](docs/versi-komputer.md) | Jalan lokal di Windows dengan Excel sebagai database |
 | [Mulai memakai](docs/pemakaian.md) | Urutan mengisi data sampai absensi dan nilai berjalan |
 | [Cadangan dan pemulihan](docs/backup-restore.md) | Menyimpan salinan data dan memulihkannya |
 | [Batas paket gratis](docs/batas-gratis.md) | Kuota Supabase dan Vercel, dan kapan perlu membayar |
@@ -56,7 +59,8 @@ lib/            sesi, klien Supabase, pesan error
 utils/          perhitungan nilai, kehadiran, impor, ekspor
 types/          tipe database (hasil generate)
 supabase/       konfigurasi dan migration SQL
-scripts/        cadangan dan pemulihan
+lokal/          versi komputer: layanan data dan sinkronisasi Excel
+scripts/        cadangan, pemulihan, dan pembuatan paket
 tests/          unit, integration, e2e
 ```
 
@@ -70,4 +74,5 @@ tests/          unit, integration, e2e
 | `npm test` | Tes perhitungan |
 | `npm run test:db` dan `npm run test:e2e` | Tes keamanan database dan alur lengkap |
 | `npm run paket` | Membuat paket siap unggah untuk hosting Node.js |
+| `npm run paket:lokal` | Membuat paket versi komputer untuk Windows |
 | `npm run cadangkan` dan `npm run pulihkan` | Cadangan dan pemulihan data |

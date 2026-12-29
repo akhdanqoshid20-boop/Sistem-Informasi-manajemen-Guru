@@ -1,0 +1,29 @@
+SIM GURU VERSI KOMPUTER
+Data tersimpan otomatis di file Excel. Tidak perlu internet, tidak perlu memasang apa pun.
+
+CARA MENJALANKAN
+1. Klik kanan file ZIP, pilih "Extract All", simpan di folder tetap, misalnya Documents.
+2. Buka foldernya, lalu klik dua kali "Jalankan SIM GURU.bat".
+   Kalau Windows menampilkan peringatan, itu karena file ini tidak bertanda tangan penerbit.
+   Pilih "More info" lalu "Run anyway" kalau Anda mendapat ZIP ini dari sumber yang Anda percaya.
+3. Tunggu sebentar. Browser terbuka sendiri di http://127.0.0.1:3210
+4. Buat akun pertama. Akun itu menjadi administrator.
+
+Biarkan jendela hitamnya terbuka selama aplikasi dipakai. Untuk berhenti, tekan Ctrl+C di jendela itu.
+
+DI MANA DATANYA?
+Data SIM GURU\Database SIM GURU.xlsx
+Boleh dibuka dan diedit di Excel. Baca sheet pertamanya dulu.
+Kalau Excel sedang terbuka, aplikasi tetap bisa dipakai. Perubahannya masuk ke file itu setelah Excel ditutup.
+
+CADANGAN
+Setiap hari dibuat satu salinan otomatis di "Data SIM GURU\cadangan" (30 hari terakhir).
+Salin juga folder "Data SIM GURU" ke flashdisk secara berkala, untuk berjaga-jaga kalau laptop rusak.
+Untuk memulihkan: tutup aplikasi, lalu ganti Database SIM GURU.xlsx dengan salinan yang dipilih.
+
+PINDAH KOMPUTER ATAU PASANG VERSI BARU
+Salin folder "Data SIM GURU" ke folder SIM GURU yang baru.
+
+BATASNYA
+Aplikasi hanya bisa dibuka dari komputer ini, dan absensi QR memakai webcam komputer ini.
+Siapa pun yang bisa membuka file Excel-nya bisa membaca semua data, jadi kunci laptop saat ditinggal.

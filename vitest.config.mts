@@ -7,6 +7,7 @@ export default defineConfig({
     projects: [
       { resolve: { alias }, test: { name: "unit", include: ["tests/unit/**/*.test.ts"] } },
       { resolve: { alias }, test: { name: "integration", include: ["tests/integration/**/*.test.ts"], testTimeout: 20000, hookTimeout: 60000 } },
+      { resolve: { alias }, test: { name: "lokal", include: ["tests/lokal/**/*.test.ts"], testTimeout: 30000, hookTimeout: 60000 } },
     ],
   },
 });

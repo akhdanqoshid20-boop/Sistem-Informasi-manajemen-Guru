@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { beforeAll, describe, expect, it } from "vitest";
-import { anon, createUser, ok, service, signIn, sql, type Client } from "./helpers";
+import { anon, confirmEmail, createUser, ok, signIn, sql, type Client } from "./helpers";
 
 // Akhiran acak supaya tes bisa diulang tanpa mengosongkan database.
 const x = randomUUID().slice(0, 6);
@@ -62,7 +62,7 @@ describe("akun dan role", () => {
     ok(await admin.rpc("invite_account", { p_email: mail("palsu"), p_role: "administrator" }));
     const id = await createUser(mail("palsu"), "Palsu", false);
     expect(sql(`select role||'/'||status from profiles where id='${id}'`)).toBe("guru/menunggu");
-    await service().auth.admin.updateUserById(id, { email_confirm: true });
+    await confirmEmail(id);
     expect(sql(`select role||'/'||status from profiles where id='${id}'`)).toBe("administrator/aktif");
   });
   it("admin menerima notifikasi akun menunggu, bukan akun undangan", async () => {

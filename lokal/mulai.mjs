@@ -1,0 +1,48 @@
+/** Titik mulai SIM GURU versi komputer: layanan data, aplikasi, lalu browser. */
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SINI = path.dirname(fileURLToPath(import.meta.url)), AKAR = path.resolve(SINI, "..");
+const PORT = 3210, PORT_DATA = 3211, ALAMAT = `http://127.0.0.1:${PORT}`;
+const server = path.join(AKAR, "server", "server.js");
+const migrasi = [path.join(SINI, "database"), path.join(AKAR, "supabase", "migrations")].find(existsSync);
+// Di paket, folder data ada di sebelah file yang diklik dua kali.
+const folderData = process.env.SIMGURU_DATA ?? path.join(existsSync(server) ? path.dirname(AKAR) : AKAR, "Data SIM GURU");
+const bukaBrowser = () => { if (process.platform === "win32" && !process.env.SIMGURU_TANPA_BROWSER) spawn("cmd", ["/c", "start", "", ALAMAT], { detached: true, stdio: "ignore", windowsHide: true }).unref(); };
+const log = (s) => console.log(`[${new Date().toTimeString().slice(0, 5)}] ${s}`);
+
+const jalan = await fetch(`http://127.0.0.1:${PORT_DATA}/lokal/status`, { signal: AbortSignal.timeout(2000) }).then((r) => r.json()).catch(() => null);
+if (jalan?.aplikasi === "SIM GURU") { console.log("SIM GURU sudah berjalan. Membuka browser..."); bukaBrowser(); process.exit(0); }
+
+console.log("\n  SIM GURU sedang disiapkan, tunggu sebentar...\n");
+let layanan;
+try {
+  const { mulaiLayanan } = await import("./layanan.mjs");
+  layanan = await mulaiLayanan({ folderData, folderMigrasi: migrasi, port: PORT_DATA, portAplikasi: PORT, log });
+} catch (e) {
+  console.error(`\n  SIM GURU belum bisa dibuka.\n  ${e.code === "EADDRINUSE" ? `Port ${PORT_DATA} sedang dipakai program lain.` : e.message}\n`);
+  if (e.name === "GalatExcel" || /Excel/.test(e.message)) console.error(`  File Anda tidak diubah. Perbaiki bagian itu di Excel, atau pakai salinan dari folder:\n  ${path.join(folderData, "cadangan")}\n`);
+  process.exit(1);
+}
+
+let menutup = false;
+async function tutup() {
+  if (menutup) return;
+  menutup = true;
+  log("Menyimpan data ke Excel...");
+  await layanan.tutup().catch((e) => log(`Gagal menyimpan: ${e.message}`));
+  process.exit(0);
+}
+for (const s of ["SIGINT", "SIGTERM", "SIGHUP", "SIGBREAK"]) process.on(s, tutup);
+
+if (existsSync(server)) {
+  Object.assign(process.env, { NODE_ENV: "production", HOSTNAME: "127.0.0.1", PORT: String(PORT), NEXT_MANUAL_SIG_HANDLE: "true", NEXT_TELEMETRY_DISABLED: "1" });
+  process.chdir(path.dirname(server));
+  createRequire(server)(server);
+  for (let i = 0; i < 60; i++) { if (await fetch(`${ALAMAT}/login`).then((r) => r.ok).catch(() => false)) break; await new Promise((r) => setTimeout(r, 500)); }
+  console.log(`\n  SIM GURU siap dipakai di ${ALAMAT}\n  Data tersimpan otomatis di: ${layanan.excel.file}\n\n  Biarkan jendela ini terbuka selama aplikasi dipakai.\n  Untuk berhenti: tekan Ctrl+C, atau tutup jendela ini.\n`);
+  bukaBrowser();
+} else log(`Layanan data siap di port ${PORT_DATA}. Jalankan aplikasinya dengan: npm run dev:lokal`);

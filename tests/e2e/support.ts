@@ -4,6 +4,8 @@ import { createServerClient } from "@supabase/ssr";
 import QRCode from "qrcode";
 import { localStack, PASSWORD } from "../integration/helpers";
 
+export const BASE = `http://127.0.0.1:${process.env.UJI_LOKAL === "1" ? 3210 : 3000}`;
+
 /** Login Google tidak bisa diotomatisasi, jadi sesi lokal dibuat dengan kata sandi lalu dipasang sebagai cookie. */
 export async function loginAs(context: BrowserContext, email: string) {
   const jar = new Map<string, string>();
@@ -13,7 +15,7 @@ export async function loginAs(context: BrowserContext, email: string) {
   });
   const { error } = await c.auth.signInWithPassword({ email, password: PASSWORD });
   if (error) throw error;
-  await context.addCookies([...jar].map(([name, value]) => ({ name, value, url: "http://127.0.0.1:3000" })));
+  await context.addCookies([...jar].map(([name, value]) => ({ name, value, url: BASE })));
 }
 
 /** Video y4m untuk kamera palsu Chrome: setiap QR tampil bergantian dengan jeda kosong. */
