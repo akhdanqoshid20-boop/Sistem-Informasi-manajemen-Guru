@@ -1,45 +1,26 @@
 # Pengujian
 
-## Tes otomatis
-
 ```bash
 npm run lint
 npm run typecheck
-npm test
-npm run build
+npm test               # perhitungan nilai dan sinkronisasi Excel
+npm run paket          # diperlukan sebelum tes berikutnya
+npm run test:e2e       # login, hak akses, dan alur lengkap di Chrome
 ```
 
-Tes database dan alur lengkap butuh [Docker](https://www.docker.com) karena memakai Supabase lokal. Tes ini menolak berjalan ke database online, jadi data sekolah aman.
-
-```bash
-npx supabase start
-npx supabase status          # salin API URL dan publishable key ke .env.local
-npx supabase db reset        # mengosongkan database LOKAL
-npm run test:db
-
-npx supabase db reset
-npx playwright install chrome
-npm run build
-PW_CHANNEL=chrome npm run test:e2e
-```
+Semua tes memakai folder sementara, jadi data sekolah tidak tersentuh. Kalau Playwright belum punya browser, tambahkan `PW_CHANNEL=chrome` untuk memakai Chrome yang terpasang.
 
 | Kelompok | Yang diperiksa |
 | --- | --- |
 | Unit | Nilai akhir, bobot, persentase kehadiran, pembacaan CSV dan tanggal |
+| Excel | Muat ulang data, baris baru dari Excel, isian salah, file terkunci, bentrokan, file rusak |
 | Database | Akses antarguru, percobaan menaikkan peran sendiri, pemindaian bersamaan, QR kelas lain, bobot, impor, dan log |
-| Alur lengkap | Persetujuan akun sampai unduhan laporan, di Chrome dengan kamera simulasi dan ukuran layar ponsel |
+| Alur lengkap | Persetujuan akun sampai unduhan laporan, dengan kamera simulasi dan ukuran layar ponsel |
 
-## Yang harus Anda coba sendiri setelah online
+## Yang perlu dicoba di laptop aslinya
 
-Tes otomatis tidak bisa mencakup akun dan perangkat asli Anda.
-
-- [ ] Buat cadangan pertama.
-- [ ] Login Google dengan akun admin.
-- [ ] Login dengan akun Google kedua. Pastikan tertahan di halaman menunggu, lalu setujui dari akun admin.
-- [ ] Guru kedua hanya melihat kelas yang ditugaskan.
-- [ ] Impor 3 siswa percobaan, lalu cetak kartunya di kertas.
-- [ ] Pindai kartu cetak dengan ponsel yang akan dipakai, di ruang kelas sebenarnya. Coba juga di iPhone kalau ada guru yang memakainya.
-- [ ] Buka sesi yang sama di laptop dan lihat hasil pindai muncul sendiri.
+- [ ] Klik dua kali `Jalankan SIM GURU.bat`, lalu buat akun admin.
+- [ ] Tambah 3 siswa percobaan, tutup aplikasi, buka lagi, dan pastikan datanya masih ada.
+- [ ] Buka file datanya di Microsoft Excel, ubah satu nama siswa, simpan, tutup, lalu muat ulang halaman aplikasi.
+- [ ] Cetak satu kartu QR dan pindai dengan webcam.
 - [ ] Isi nilai, unduh PDF dan Excel, lalu cocokkan satu nilai akhir dengan hitungan tangan.
-
-Siswa yang sudah punya absensi atau nilai sengaja tidak bisa dihapus, supaya riwayat tidak hilang. Jadi buatlah [cadangan](backup-restore.md) sebelum mulai mencoba, lalu pulihkan dengan `--timpa` setelah selesai agar data percobaan bersih.

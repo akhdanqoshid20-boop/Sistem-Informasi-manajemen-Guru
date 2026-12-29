@@ -11,9 +11,10 @@
 
 Aturannya ditegakkan PostgreSQL lewat Row Level Security, hak akses tabel, dan fungsi yang memeriksa pemanggilnya. Menyembunyikan tombol di layar hanya soal kenyamanan. Orang yang memanggil API langsung tetap ditolak database.
 
-- Akun baru berstatus menunggu sampai disetujui admin, dan emailnya harus sudah terverifikasi.
-- Admin pertama hanya bisa diangkat dari SQL Editor Supabase.
-- Browser hanya menerima URL proyek dan publishable key. Keduanya memang dirancang untuk publik.
+- Akun baru berstatus menunggu sampai disetujui admin. Email tidak diverifikasi karena aplikasi berjalan tanpa internet.
+- Pendaftar pertama di komputer itu menjadi admin. Buat akun ini sendiri sebelum laptop dipakai orang lain.
+- Layanan data hanya menerima sambungan dari komputer yang sama, dan menolak permintaan dari situs lain.
+- Kata sandi disimpan dalam bentuk tersandi. Data lain di file Excel tidak terenkripsi, jadi akses ke laptop sama dengan akses ke semua data.
 
 ## Kartu QR
 
@@ -23,7 +24,7 @@ Isi QR hanya kode acak, tanpa nama atau NIS. Kode itu dicocokkan di server, hany
 
 ## Tanggung jawab sekolah
 
-- Aktifkan verifikasi dua langkah untuk akun Google admin, Supabase, GitHub, dan Vercel.
+- Kunci laptop dengan kata sandi Windows, dan jangan unggah file Excel datanya ke GitHub atau tempat umum.
 - Nonaktifkan akun guru yang pindah pada hari itu juga.
 - File ekspor dan cadangan berisi data pribadi anak. Simpan seperlunya dan hapus kalau sudah tidak dipakai.
 - Kalau ada kunci atau password yang bocor, ganti di layanan asalnya. Menghapusnya dari Git saja tidak cukup.

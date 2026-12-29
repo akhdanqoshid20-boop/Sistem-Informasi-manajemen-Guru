@@ -4,7 +4,7 @@ import ExcelJS from "exceljs";
 import { createUser, sql } from "../integration/helpers";
 import { BASE, loginAs, qrVideo } from "./support";
 
-// Seluruh alur lewat antarmuka, dari database kosong: jalankan `supabase db reset` dulu.
+// Seluruh alur lewat antarmuka, dari database kosong: lihat tests/lokal/e2e.mjs.
 test.describe.configure({ mode: "serial" });
 const TMP = "tests/e2e/.tmp", SHOT = process.env.SHOTS;
 let admin: Page, guru: Page, adminCtx: BrowserContext, guruCtx: BrowserContext;
@@ -18,7 +18,7 @@ const NAMES = ["Aisyah Putri Ramadhani", "Bagas Prasetyo", "Citra Lestari", "Dim
 
 test.beforeAll(async ({ browser }) => {
   mkdirSync(TMP, { recursive: true });
-  if (sql("select count(*) from academic_years") !== "0") throw new Error("Database tidak kosong. Jalankan: npx supabase db reset");
+  if (sql("select count(*) from academic_years") !== "0") throw new Error("Database tidak kosong. Jalankan lewat npm run test:e2e.");
   sql("select private.jadikan_admin('kepala@e2e.test')");
   await createUser("kepala@e2e.test", "Ibu Ratna Dewi");
   await createUser("guru@e2e.test", "Pak Budi Santoso");
@@ -30,18 +30,9 @@ test.beforeAll(async ({ browser }) => {
   watch(admin); watch(guru);
 });
 
-test("pengunjung dialihkan ke login dan tombol Google mengarah ke Supabase Auth", async ({ page }) => {
-  test.skip(process.env.UJI_LOKAL === "1", "Versi komputer memakai kata sandi: tests/lokal/masuk.spec.ts");
+test("pengunjung dialihkan ke login dengan alamat tujuan", async ({ page }) => {
   await page.goto("/siswa?hal=2");
   await expect(page).toHaveURL(/\/login\?next=%2Fsiswa%3Fhal%3D2/);
-  await shot(page, "01-login");
-  const req = page.waitForRequest(/auth\/v1\/authorize/);
-  await page.getByRole("button", { name: "Lanjutkan dengan Google" }).click();
-  const u = new URL((await req).url());
-  expect(u.searchParams.get("provider")).toBe("google");
-  expect(u.searchParams.get("redirect_to")).toContain("/auth/callback?next=%2Fsiswa%3Fhal%3D2");
-  await page.goto("/auth/callback?code=palsu");
-  await expect(page.getByRole("alert").first()).toContainText("Login belum berhasil");
 });
 
 test("guru baru menunggu, admin menyetujui", async () => {

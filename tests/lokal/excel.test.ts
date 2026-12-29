@@ -10,7 +10,7 @@ const folderData = mkdtempSync(path.join(tmpdir(), "simguru-uji-"));
 const FILE = path.join(folderData, "Database SIM GURU.xlsx"), SEMENTARA = path.join(folderData, "Database SIM GURU (menunggu Excel ditutup).xlsx");
 const catatan: string[] = [];
 let l: Awaited<ReturnType<typeof mulaiLayanan>>;
-const buka = async () => { l = await mulaiLayanan({ folderData, folderMigrasi: "supabase/migrations", port: 3221, portAplikasi: 3220, log: (s: string) => catatan.push(s), jeda: 50 }); };
+const buka = async () => { l = await mulaiLayanan({ folderData, folderMigrasi: "lokal/database", port: 3221, portAplikasi: 3220, log: (s: string) => catatan.push(s), jeda: 50 }); };
 const sql = async (q: string) => (await l.db.query(q, [], { rowMode: "array" })).rows.map((r) => (r as unknown[]).join("|")).join("\n");
 const tunggu = async (syarat: () => Promise<boolean> | boolean, ms = 9000) => { for (const t = Date.now(); Date.now() - t < ms;) { if (await syarat()) return; await new Promise((r) => setTimeout(r, 50)); } throw new Error(`Tidak terjadi dalam ${ms} ms. Catatan: ${catatan.join(" / ")}`); };
 

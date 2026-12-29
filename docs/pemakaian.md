@@ -9,7 +9,7 @@ Urutan ini penting karena data saling bergantung. Misalnya, kelas baru bisa dibu
 3. **Pengaturan > KKM dan predikat**: sesuaikan dengan aturan sekolah.
 4. **Tingkatan & Kelas**: buat jenjang, tingkatan, lalu kelas.
 5. **Mata Pelajaran**: buat mata pelajaran.
-6. **Pengaturan > Akun guru**: daftarkan email Google para guru. Yang sudah didaftarkan langsung aktif saat login, yang belum akan menunggu persetujuan Anda.
+6. **Pengaturan > Akun guru**: daftarkan email para guru. Yang sudah didaftarkan langsung aktif saat mendaftar di halaman masuk, yang belum akan menunggu persetujuan Anda.
 7. Tugaskan guru ke kelas dan mata pelajaran, juga wali kelasnya. Guru tanpa penugasan tidak melihat kelas apa pun.
 8. **Data Siswa**: impor dari Excel atau CSV memakai template yang tersedia. Hasil baca ditampilkan dulu, dan baris yang salah ditandai sebelum ada yang disimpan.
 9. Cetak **kartu QR** per kelas. Satu lembar A4 memuat 8 kartu. Cetak pada skala 100%.

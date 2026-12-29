@@ -11,5 +11,5 @@ export function safeNext(next: string | null | undefined, fallback = "/dashboard
   return next;
 }
 
-/** Location relatif: di hosting dengan reverse proxy, server tidak selalu tahu domain aslinya. */
+/** Location relatif, supaya 127.0.0.1 dan localhost sama-sama berfungsi. */
 export const redirectTo = (path: string, status = 307) => new Response(null, { status, headers: { Location: path } });

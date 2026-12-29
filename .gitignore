@@ -32,10 +32,6 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-!.env.example
-
-# vercel
-.vercel
 
 # typescript
 *.tsbuildinfo
@@ -45,9 +41,5 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /tests/e2e/.tmp/
-supabase/.temp/
-supabase/.branches/
-/backup/
-/paket/
 /paket-lokal/
 /Data SIM GURU/

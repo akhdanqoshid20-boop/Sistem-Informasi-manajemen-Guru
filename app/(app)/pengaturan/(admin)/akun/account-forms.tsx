@@ -8,16 +8,15 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/form";
 import { Menu, MenuItem } from "@/components/ui/menu";
 import { useAction } from "@/hooks/use-action";
-import { MODE_LOKAL } from "@/lib/env";
 import type { Enums } from "@/types/database";
 import { cancelInvitation, inviteAccount, manageAccount } from "../actions";
 
 type Role = Enums<"app_role">;
 
 export const InviteButton = () => (
-  <FormDialog title="Daftarkan guru" description={`Tidak ada email yang dikirim. Beri tahu gurunya untuk ${MODE_LOKAL ? "mendaftar dengan email ini di halaman masuk" : "login dengan akun Google ini"}, dan akunnya langsung aktif.`} submitLabel="Daftarkan" success="Email didaftarkan." action={inviteAccount}
+  <FormDialog title="Daftarkan guru" description="Tidak ada email yang dikirim. Beri tahu gurunya untuk mendaftar dengan email ini di halaman masuk, dan akunnya langsung aktif." submitLabel="Daftarkan" success="Email didaftarkan." action={inviteAccount}
     trigger={(o) => <Button onClick={o}><UserPlus /> Daftarkan guru</Button>}>
-    <Field label={MODE_LOKAL ? "Email" : "Email Google"} required>{(p) => <Input {...p} type="email" name="email" autoComplete="off" />}</Field>
+    <Field label="Email" required>{(p) => <Input {...p} type="email" name="email" autoComplete="off" />}</Field>
     <Field label="Peran" required>{(p) => <Select {...p} name="role" defaultValue="guru"><option value="guru">Guru</option><option value="administrator">Administrator</option></Select>}</Field>
   </FormDialog>
 );

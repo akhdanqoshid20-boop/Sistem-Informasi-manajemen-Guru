@@ -1,4 +1,4 @@
-/** Login email dan kata sandi untuk versi komputer, pengganti login Google. Meniru bagian Supabase Auth yang dipakai aplikasi. */
+/** Login email dan kata sandi yang diperiksa di komputer ini. Meniru bagian Supabase Auth yang dipakai aplikasi. */
 import { createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { Galat } from "./rest.mjs";

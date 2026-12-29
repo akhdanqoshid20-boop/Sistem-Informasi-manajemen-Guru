@@ -1,21 +1,23 @@
-/** Membuat paket-lokal/SIM GURU untuk Windows, lengkap dengan Node.js-nya: npm run paket:lokal */
+/** Membuat paket-lokal/SIM GURU untuk Windows, lengkap dengan Node.js-nya: npm run paket */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const NODE = "v22.24.0", OUT = "paket-lokal/SIM GURU", SISTEM = `${OUT}/sistem`;
+// Data yang sempat dibuat di dalam folder paket tidak boleh ikut terhapus.
+if (existsSync(`${OUT}/Data SIM GURU`)) throw new Error(`Pindahkan dulu folder "${OUT}/Data SIM GURU", lalu ulangi.`);
 rmSync(OUT, { recursive: true, force: true });
 process.loadEnvFile("lokal/lokal.env");
-execFileSync(process.execPath, ["node_modules/next/dist/bin/next", "build"], { stdio: "inherit", env: { ...process.env, PAKET_HOSTING: "1" } });
+execFileSync(process.execPath, ["node_modules/next/dist/bin/next", "build"], { stdio: "inherit" });
 
-cpSync(".next/standalone", `${SISTEM}/server`, { recursive: true, dereference: true, filter: (f) => !/[\\/](?:Data SIM GURU|paket-lokal|paket|\.env[^\\/]*)$/.test(f) });
+cpSync(".next/standalone", `${SISTEM}/server`, { recursive: true, dereference: true, filter: (f) => !/[\\/](?:Data SIM GURU|paket-lokal|\.env[^\\/]*)$/.test(f) });
 cpSync(".next/static", `${SISTEM}/server/.next/static`, { recursive: true });
 if (existsSync("public")) cpSync("public", `${SISTEM}/server/public`, { recursive: true });
 for (const d of ["@img", "sharp"]) rmSync(`${SISTEM}/server/node_modules/${d}`, { recursive: true, force: true });
 
 for (const f of ["akun", "layanan", "mesin", "mulai", "pekerja", "peta-sheet", "rest", "siaran", "spreadsheet", "xlsx"]) cpSync(`lokal/${f}.mjs`, `${SISTEM}/lokal/${f}.mjs`);
-cpSync("supabase/migrations", `${SISTEM}/lokal/database`, { recursive: true });
+cpSync("lokal/database", `${SISTEM}/lokal/database`, { recursive: true });
 cpSync("node_modules/ws", `${SISTEM}/node_modules/ws`, { recursive: true });
 cpSync("node_modules/@electric-sql/pglite", `${SISTEM}/node_modules/@electric-sql/pglite`, {
   recursive: true,

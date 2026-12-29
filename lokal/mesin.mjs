@@ -1,10 +1,10 @@
-/** Mesin database di memori (PostgreSQL versi WASM). Aturan, hak akses, dan fungsinya sama persis dengan versi online. */
+/** Mesin database di memori (PostgreSQL versi WASM). Aturan, hak akses, dan fungsinya ada di folder database. */
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 
-/** Bagian yang di versi online disediakan Supabase. */
+/** Akun, peran, dan fungsi dasar yang diandalkan file di folder database. */
 const DASAR = `
 create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
 create schema extensions; create schema auth;
@@ -51,7 +51,7 @@ export async function bukaMesin(folderMigrasi) {
   return db;
 }
 
-/** Menjalankan pekerjaan sebagai pengguna tertentu, sehingga RLS berlaku seperti di versi online. */
+/** Menjalankan pekerjaan sebagai pengguna tertentu, sehingga aturan hak akses per baris (RLS) selalu berlaku. */
 export function sebagai(db, userId, kerja) {
   return db.transaction(async (tx) => {
     await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify(userId ? { sub: userId, role: "authenticated" } : { role: "anon" })]);

@@ -2,14 +2,13 @@ import { writeFileSync } from "node:fs";
 import type { BrowserContext } from "@playwright/test";
 import { createServerClient } from "@supabase/ssr";
 import QRCode from "qrcode";
-import { localStack, PASSWORD } from "../integration/helpers";
+import { API_URL, PASSWORD, PUBLISHABLE_KEY } from "../integration/helpers";
 
-export const BASE = `http://127.0.0.1:${process.env.UJI_LOKAL === "1" ? 3210 : 3000}`;
+export const BASE = "http://127.0.0.1:3210";
 
-/** Login Google tidak bisa diotomatisasi, jadi sesi lokal dibuat dengan kata sandi lalu dipasang sebagai cookie. */
+/** Sesi dibuat langsung dengan kata sandi lalu dipasang sebagai cookie. Formulir masuknya diuji di tests/lokal/masuk.spec.ts. */
 export async function loginAs(context: BrowserContext, email: string) {
   const jar = new Map<string, string>();
-  const { API_URL, PUBLISHABLE_KEY } = localStack();
   const c = createServerClient(API_URL, PUBLISHABLE_KEY, {
     cookies: { getAll: () => [...jar].map(([name, value]) => ({ name, value })), setAll: (items) => items.forEach((i) => jar.set(i.name, i.value)) },
   });

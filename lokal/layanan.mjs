@@ -1,4 +1,4 @@
-/** Server data di komputer ini saja (127.0.0.1). Alamat dan bentuk jawabannya sama dengan Supabase, jadi kode aplikasinya tidak berubah. */
+/** Server data di komputer ini saja (127.0.0.1). Alamat dan bentuk jawabannya mengikuti Supabase karena halaman aplikasi memakai pustaka supabase-js. */
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -55,7 +55,7 @@ export async function mulaiLayanan({ folderData, folderMigrasi, port, portAplika
     if (req.method === "OPTIONS") { res.writeHead(204, { ...cors, "access-control-allow-methods": "GET,HEAD,POST,PATCH,DELETE", "access-control-allow-headers": req.headers["access-control-request-headers"] ?? "", "access-control-max-age": "600" }).end(); return; }
     let r;
     try { r = await tangani(req); } catch (e) {
-      // PostgreSQL 18 memakai kode 23001 untuk "masih dipakai"; versi online masih 23503.
+      // PostgreSQL 18 memakai kode 23001 untuk "masih dipakai"; aplikasi mengenal 23503.
       const auth = req.url.startsWith("/auth/"), kode = e.code === "23001" ? "23503" : e.code ?? "XX000", status = e.status ?? (kode === "42501" ? 403 : kode === "23505" || kode === "23503" ? 409 : /^[0-9A-Z]{5}$/.test(kode) ? 400 : 500);
       if (status >= 500) log(`Galat layanan: ${e.message}`);
       r = { status, headers: e.headers, body: JSON.stringify({ code: kode, message: e.message, msg: e.message, ...(auth ? { error_code: kode } : { details: e.detail ?? null, hint: e.hint ?? null }) }) };

@@ -7,7 +7,7 @@ import path from "node:path";
 import { mulaiLayanan } from "../../lokal/layanan.mjs";
 
 const folderData = process.env.UJI_DATA ?? mkdtempSync(path.join(tmpdir(), "simguru-"));
-const layanan = await mulaiLayanan({ folderData, folderMigrasi: "supabase/migrations", port: 3211, portAplikasi: 3210 });
+const layanan = await mulaiLayanan({ folderData, folderMigrasi: "lokal/database", port: 3211, portAplikasi: 3210 });
 createServer(async (req, res) => {
   let s = ""; for await (const b of req) s += b;
   try {

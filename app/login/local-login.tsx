@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
 import { createClient } from "@/lib/supabase/client";
 
-/** Login versi komputer. Kata sandi diperiksa layanan data di komputer ini, tanpa internet. */
+/** Kata sandi diperiksa layanan data di komputer ini, tanpa internet. */
 export function LocalLogin({ next, firstRun }: { next: string; firstRun: boolean }) {
   const [register, setRegister] = useState(firstRun);
   const [pending, setPending] = useState(false);

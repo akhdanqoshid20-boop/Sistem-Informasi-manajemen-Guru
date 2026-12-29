@@ -8,7 +8,6 @@ import { fileURLToPath } from "node:url";
 const SINI = path.dirname(fileURLToPath(import.meta.url)), AKAR = path.resolve(SINI, "..");
 const PORT = 3210, PORT_DATA = 3211, ALAMAT = `http://127.0.0.1:${PORT}`;
 const server = path.join(AKAR, "server", "server.js");
-const migrasi = [path.join(SINI, "database"), path.join(AKAR, "supabase", "migrations")].find(existsSync);
 // Di paket, folder data ada di sebelah file yang diklik dua kali.
 const folderData = process.env.SIMGURU_DATA ?? path.join(existsSync(server) ? path.dirname(AKAR) : AKAR, "Data SIM GURU");
 const bukaBrowser = () => { if (process.platform === "win32" && !process.env.SIMGURU_TANPA_BROWSER) spawn("cmd", ["/c", "start", "", ALAMAT], { detached: true, stdio: "ignore", windowsHide: true }).unref(); };
@@ -21,7 +20,7 @@ console.log("\n  SIM GURU sedang disiapkan, tunggu sebentar...\n");
 let layanan;
 try {
   const { mulaiLayanan } = await import("./layanan.mjs");
-  layanan = await mulaiLayanan({ folderData, folderMigrasi: migrasi, port: PORT_DATA, portAplikasi: PORT, log });
+  layanan = await mulaiLayanan({ folderData, folderMigrasi: path.join(SINI, "database"), port: PORT_DATA, portAplikasi: PORT, log });
 } catch (e) {
   console.error(`\n  SIM GURU belum bisa dibuka.\n  ${e.code === "EADDRINUSE" ? `Port ${PORT_DATA} sedang dipakai program lain.` : e.message}\n`);
   if (e.name === "GalatExcel" || /Excel/.test(e.message)) console.error(`  File Anda tidak diubah. Perbaiki bagian itu di Excel, atau pakai salinan dari folder:\n  ${path.join(folderData, "cadangan")}\n`);
@@ -45,4 +44,4 @@ if (existsSync(server)) {
   for (let i = 0; i < 60; i++) { if (await fetch(`${ALAMAT}/login`).then((r) => r.ok).catch(() => false)) break; await new Promise((r) => setTimeout(r, 500)); }
   console.log(`\n  SIM GURU siap dipakai di ${ALAMAT}\n  Data tersimpan otomatis di: ${layanan.excel.file}\n\n  Biarkan jendela ini terbuka selama aplikasi dipakai.\n  Untuk berhenti: tekan Ctrl+C, atau tutup jendela ini.\n`);
   bukaBrowser();
-} else log(`Layanan data siap di port ${PORT_DATA}. Jalankan aplikasinya dengan: npm run dev:lokal`);
+} else log(`Layanan data siap di port ${PORT_DATA}. Jalankan aplikasinya dengan: npm run dev`);

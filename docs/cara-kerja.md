@@ -1,0 +1,22 @@
+# Cara kerja dan batasnya
+
+SIM GURU jalan di satu komputer Windows tanpa internet. Datanya disimpan otomatis di `Data SIM GURU/Database SIM GURU.xlsx`.
+
+## Cara memakai
+
+Ekstrak ZIP-nya, lalu klik dua kali `Jalankan SIM GURU.bat`. Node.js sudah ada di dalam paket. Panduan pengguna ada di [BACA-DULU.txt](../lokal/BACA-DULU.txt), dan aturan mengedit di Excel ada di sheet pertama file datanya.
+
+## Cara kerja
+
+- `lokal/layanan.mjs` menyediakan data, login, dan siaran langsung untuk halaman aplikasi. Bentuknya mengikuti Supabase karena halamannya memakai pustaka `supabase-js`, tetapi tidak ada yang dikirim ke internet.
+- File di `lokal/database` dijalankan di PostgreSQL dalam memori ([PGlite](https://pglite.dev)). Isinya dimuat dari Excel saat mulai, dan ditulis balik sekitar satu detik setelah ada perubahan.
+- Kalau Excel sedang membuka file itu, perubahan diamankan di file `(menunggu Excel ditutup)`, lalu digabung setelah Excel ditutup.
+- Suntingan dari Excel dibaca otomatis. Isian yang tidak sah ditolak seluruhnya, admin diberi notifikasi, dan salinannya masuk folder `cadangan`.
+- Kalau sheet yang sama berubah di aplikasi dan di Excel sekaligus, data aplikasi yang dipakai.
+
+## Batasnya
+
+- Hanya bisa dibuka dari komputer itu sendiri, jadi absensi memakai webcam komputer itu, bukan ponsel.
+- Memori yang dipakai sekitar 0,5 GB. Pada uji 54.000 catatan kehadiran (300 siswa, 180 hari), memorinya sekitar 1,2 GB, waktu buka 13 detik, dan aplikasi tersendat sekitar 1,4 detik saat menyimpan. Data sebesar itu kurang cocok untuk laptop dengan memori pas-pasan.
+- Perubahan dalam satu sampai beberapa detik terakhir bisa hilang kalau listrik mati mendadak.
+- Isi file Excel tidak terenkripsi. Siapa pun yang bisa membuka filenya bisa membaca datanya.

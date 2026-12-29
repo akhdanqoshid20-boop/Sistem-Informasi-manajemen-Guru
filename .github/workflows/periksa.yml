@@ -7,9 +7,6 @@ jobs:
   periksa:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env: # nilai contoh, hanya agar build berjalan
-      NEXT_PUBLIC_SUPABASE_URL: https://contoh.supabase.co
-      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_contoh
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

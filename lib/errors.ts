@@ -23,7 +23,7 @@ export function toUserMessage(e: unknown): string {
   return "Terjadi gangguan saat memproses data. Coba lagi sebentar.";
 }
 
-/** Mengambil data dari hasil Supabase atau melempar errornya. */
+/** Mengambil data dari hasil layanan data atau melempar errornya. */
 export function unwrap<T>(res: { data: T; error: DbError | null }): NonNullable<T> {
   if (res.error) throw Object.assign(new Error(res.error.message), { code: res.error.code });
   return res.data as NonNullable<T>;

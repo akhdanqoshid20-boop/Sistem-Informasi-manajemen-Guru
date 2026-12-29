@@ -186,8 +186,7 @@ end $$;
 create trigger on_auth_user_updated after update of email, email_confirmed_at on auth.users
   for each row execute function private.handle_user_updated();
 
--- Dijalankan pemilik database dari SQL Editor untuk menunjuk admin pertama:
---   select private.jadikan_admin('email.anda@gmail.com');
+-- Dipanggil layanan lokal untuk pendaftar pertama.
 create function private.jadikan_admin(p_email text) returns text
 language plpgsql security definer set search_path = '' as $$
 declare v_email text := lower(trim(p_email));
@@ -202,7 +201,7 @@ begin
     update public.account_invitations set accepted_at = now() where email = v_email;
     return v_email || ' sekarang administrator.';
   end if;
-  return v_email || ' akan menjadi administrator saat pertama kali login dengan Google.';
+  return v_email || ' akan menjadi administrator saat pertama kali mendaftar.';
 end $$;
 
 -- ---------------------------------------------------------------------

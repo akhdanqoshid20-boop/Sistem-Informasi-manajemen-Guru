@@ -1,7 +1,7 @@
-/** Seluruh tes antarmuka terhadap paket versi komputer. Jalankan npm run paket:lokal lebih dulu. */
+/** Seluruh tes antarmuka terhadap paket versi komputer. Jalankan npm run paket lebih dulu. */
 import { spawn, spawnSync } from "node:child_process";
 
-const env = { ...process.env, UJI_LOKAL: "1" };
+const env = { ...process.env };
 async function uji(perintah) {
   const server = spawn(process.execPath, ["tests/lokal/server-uji.mjs", "aplikasi"], { env, stdio: ["ignore", "pipe", "inherit"] });
   server.stdout.on("data", (d) => { if (!/SIAP/.test(d)) process.stdout.write(d); });

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Badge, type Tone } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Table, TBody, Td, Th, THead } from "@/components/ui/table";
-import { MODE_LOKAL } from "@/lib/env";
 import { requireAdmin } from "@/lib/auth";
 import { unwrap } from "@/lib/errors";
 import { createClient } from "@/lib/supabase/server";
@@ -38,7 +37,7 @@ export default async function AccountsPage() {
           ))}</TBody></Table>
       </Card>
       {invites.length > 0 && (
-        <Card><CardHeader title="Terdaftar, belum pernah login" description={MODE_LOKAL ? "Akun ini langsung aktif saat pemilik email mendaftar di halaman masuk." : "Akun ini langsung aktif saat pemilik email login dengan Google."} />
+        <Card><CardHeader title="Terdaftar, belum pernah login" description="Akun ini langsung aktif saat pemilik email mendaftar di halaman masuk." />
           <ul className="divide-y border-t">{invites.map((i) => <li key={i.id} className="flex items-center gap-3 px-5 py-3 text-sm"><span className="min-w-0 flex-1 truncate font-medium">{i.email}</span><Badge>{i.role === "administrator" ? "Administrator" : "Guru"}</Badge><CancelInvite id={i.id} email={i.email} /></li>)}</ul></Card>
       )}
     </div>
