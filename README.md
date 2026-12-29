@@ -10,6 +10,8 @@ Pakai paket ZIP (`sim-guru-komputer.zip`). Node.js sudah ada di dalamnya, jadi t
 2. Klik dua kali **Jalankan SIM GURU.bat**. Browser terbuka sendiri.
 3. Buat akun pertama. Akun ini menjadi administrator.
 
+Untuk memakai HP juga, jalankan **Jalankan SIM GURU + HP.bat** dan ikuti halaman "Buka di HP".
+
 Datanya ada di `Data SIM GURU/Database SIM GURU.xlsx`. File itu berisi data pribadi siswa, jadi jangan diunggah ke GitHub.
 
 ZIP tidak disimpan di repo ini karena ukurannya besar. Untuk membuatnya sendiri, butuh [Node.js](https://nodejs.org) 22.2 atau lebih baru dan internet:
@@ -25,7 +27,7 @@ npm run paket     # hasilnya di paket-lokal/SIM GURU
 - **Login** dengan email dan kata sandi. Akun guru baru menunggu persetujuan administrator, kecuali emailnya sudah didaftarkan.
 - **Dashboard** kehadiran dan nilai, dengan filter tahun ajaran, semester, tingkatan, kelas, dan tanggal.
 - **Data siswa**: tambah, edit, hapus, cari, impor dan ekspor Excel atau CSV, serta cetak kartu QR massal.
-- **Absensi QR** lewat webcam. Pemindaian ganda ditolak, dan siswa yang belum tercatat menjadi Alpa saat sesi ditutup.
+- **Absensi QR** lewat webcam atau kamera HP. HP membuka aplikasi lewat Chrome di Wi-Fi yang sama, selama laptop menyala. Pemindaian ganda ditolak, dan siswa yang belum tercatat menjadi Alpa saat sesi ditutup.
 - **Nilai** dengan komponen dan bobot yang bisa diatur (total wajib 100%), nilai akhir otomatis, KKM, predikat, dan peringkat.
 - **Rekap dan laporan** ke Excel dan PDF.
 - **Hak akses guru** sesuai kelas dan mata pelajaran yang ditugaskan.

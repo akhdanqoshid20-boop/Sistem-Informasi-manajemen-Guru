@@ -4,9 +4,11 @@ import { sebagai } from "./mesin.mjs";
 
 const TABEL = new Set(["notifications", "attendance_records", "attendance_sessions"]);
 
-export async function pasangSiaran(server, db, akun, bolehMasuk) {
+/** Mengembalikan fungsi pemasang, karena laptop dan HP masuk lewat server yang berbeda. */
+export async function siapkanSiaran(db, akun) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 65536 }), langganan = new Set();
-  server.on("upgrade", (req, socket, head) => {
+  const pasang = (server, bolehMasuk) => server.on("upgrade", (req, socket, head) => {
+    socket.on("error", () => socket.destroy());
     if (!bolehMasuk(req) || !req.url.startsWith("/realtime/v1/websocket")) { socket.destroy(); return; }
     wss.handleUpgrade(req, socket, head, (ws) => sambung(ws));
   });
@@ -50,5 +52,5 @@ export async function pasangSiaran(server, db, akun, bolehMasuk) {
         .then((n) => { if (n) l.kirim({ ids, data }); }).catch(() => {});
     }
   });
-  return wss;
+  return { wss, pasang };
 }

@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import type { BrowserContext } from "@playwright/test";
 import { createServerClient } from "@supabase/ssr";
 import QRCode from "qrcode";
+import { SESSION_COOKIE } from "@/lib/env";
 import { API_URL, PASSWORD, PUBLISHABLE_KEY } from "../integration/helpers";
 
 export const BASE = "http://127.0.0.1:3210";
@@ -10,6 +11,7 @@ export const BASE = "http://127.0.0.1:3210";
 export async function loginAs(context: BrowserContext, email: string) {
   const jar = new Map<string, string>();
   const c = createServerClient(API_URL, PUBLISHABLE_KEY, {
+    cookieOptions: SESSION_COOKIE,
     cookies: { getAll: () => [...jar].map(([name, value]) => ({ name, value })), setAll: (items) => items.forEach((i) => jar.set(i.name, i.value)) },
   });
   const { error } = await c.auth.signInWithPassword({ email, password: PASSWORD });

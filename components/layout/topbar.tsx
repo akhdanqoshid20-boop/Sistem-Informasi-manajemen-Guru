@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, History, LogOut, Menu as MenuIcon, UserRound } from "lucide-react";
+import { Bell, History, LogOut, Menu as MenuIcon, Smartphone, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -51,6 +51,7 @@ export function Topbar({ schoolName, user, unread }: {
         <p className="px-3 py-2 text-xs text-muted-foreground">{user.email}</p>
         <MenuItem onSelect={() => router.push("/profil")}><UserRound /> Profil saya</MenuItem>
         <MenuItem onSelect={() => router.push("/aktivitas")}><History /> Riwayat aktivitas</MenuItem>
+        <MenuItem onSelect={() => router.push("/hp")}><Smartphone /> Buka di HP</MenuItem>
         <MenuSeparator />
         <MenuItem danger onSelect={() => logout.current?.requestSubmit()}><LogOut /> Keluar</MenuItem>
       </Menu>

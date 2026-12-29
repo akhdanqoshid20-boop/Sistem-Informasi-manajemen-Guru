@@ -11,6 +11,19 @@ CARA MENJALANKAN
 
 Biarkan jendela hitamnya terbuka selama aplikasi dipakai. Untuk berhenti, tekan Ctrl+C di jendela itu.
 
+MEMBUKA DI HP (CHROME)
+Laptop tetap menyala dan menyimpan datanya. HP hanya menjadi layar dan kamera.
+1. Buat akun administrator di laptop dulu.
+2. Tutup jendela SIM GURU, lalu klik dua kali "Jalankan SIM GURU + HP.bat".
+   Kalau Windows Firewall bertanya, centang jaringan pribadi (Private) lalu pilih "Allow access".
+3. Sambungkan HP ke Wi-Fi yang sama dengan laptop.
+4. Halaman "Buka di HP" muncul di laptop. Pindai kodenya dengan kamera HP.
+5. Chrome memberi peringatan koneksi tidak pribadi. Ketuk Lanjutan, lalu Lanjutkan.
+   Peringatan ini wajar karena sertifikatnya dibuat laptop Anda sendiri.
+Alamatnya bisa berganti saat laptop pindah Wi-Fi. Lihat lagi di menu akun, "Buka di HP".
+Pakai hanya di Wi-Fi yang Anda percaya, bukan Wi-Fi umum.
+Tidak terbuka? Nyalakan hotspot di HP, lalu sambungkan laptop ke hotspot itu.
+
 DI MANA DATANYA?
 Data SIM GURU\Database SIM GURU.xlsx
 Boleh dibuka dan diedit di Excel. Baca sheet pertamanya dulu.
@@ -25,5 +38,5 @@ PINDAH KOMPUTER ATAU PASANG VERSI BARU
 Salin folder "Data SIM GURU" ke folder SIM GURU yang baru.
 
 BATASNYA
-Aplikasi hanya bisa dibuka dari komputer ini, dan absensi QR memakai webcam komputer ini.
+HP hanya bisa dipakai selama laptop menyala, aplikasinya berjalan, dan keduanya di jaringan yang sama.
 Siapa pun yang bisa membuka file Excel-nya bisa membaca semua data, jadi kunci laptop saat ditinggal.

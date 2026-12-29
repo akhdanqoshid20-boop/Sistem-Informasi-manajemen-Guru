@@ -55,8 +55,12 @@ export class Akun {
     return this.#sesi(u);
   }
 
-  /** Pendaftar pertama menjadi administrator. Berikutnya menunggu persetujuan, kecuali sudah didaftarkan admin. */
-  async daftar(email, kata, nama) {
+  /**
+   * Pendaftar pertama menjadi administrator. Berikutnya menunggu persetujuan, kecuali sudah didaftarkan admin.
+   * Dari HP, siapa pun di Wi-Fi itu bisa mencoba. Jadi akunnya selalu menunggu persetujuan, dan akun pertama
+   * serta kata sandi yang dikosongkan hanya bisa diurus di laptop.
+   */
+  async daftar(email, kata, nama, dariHp = false) {
     const e = String(email ?? "").trim().toLowerCase(), n = String(nama ?? "").trim().slice(0, 150);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) || e.length > 200) throw new Galat(400, "validation_failed", "Alamat email tidak valid.");
     if (typeof kata !== "string" || kata.length < 8 || kata.length > 200) throw new Galat(422, "weak_password", "Kata sandi minimal 8 karakter.");
@@ -64,11 +68,14 @@ export class Akun {
     await this.db.transaction(async (tx) => {
       const lama = (await tx.query("select id, encrypted_password s from auth.users where email = $1", [e])).rows[0];
       if (lama?.s) throw new Galat(422, "user_already_exists", "Email ini sudah terdaftar. Silakan masuk.");
+      if (lama && dariHp) throw new Galat(403, "signup_disabled", "Kata sandi baru untuk akun ini hanya bisa dibuat di laptop.");
       // Kata sandi dikosongkan di Excel = pemilik file meminta kata sandi baru.
       if (lama) { await tx.query("update auth.users set encrypted_password = $2 where id = $1", [lama.id, sandi]); return; }
       if (!n) throw new Galat(400, "validation_failed", "Nama wajib diisi.");
-      if (!(await tx.query("select exists (select 1 from auth.users) a")).rows[0].a) await tx.query("select private.jadikan_admin($1)", [e]);
-      await tx.query("insert into auth.users (email, encrypted_password, raw_user_meta_data) values ($1, $2, $3::text::jsonb)", [e, sandi, JSON.stringify({ full_name: n })]);
+      const pertama = !(await tx.query("select exists (select 1 from auth.users) a")).rows[0].a;
+      if (pertama && dariHp) throw new Galat(403, "signup_disabled", "Buat dulu akun administrator di laptop.");
+      if (pertama) await tx.query("select private.jadikan_admin($1)", [e]);
+      await tx.query("insert into auth.users (email, encrypted_password, raw_user_meta_data, email_confirmed_at) values ($1, $2, $3::text::jsonb, case when $4::boolean then now() end)", [e, sandi, JSON.stringify({ full_name: n }), !dariHp]);
     });
     return this.#sesi(await this.#cari("email", e));
   }

@@ -15,6 +15,7 @@ Semua tes memakai folder sementara, jadi data sekolah tidak tersentuh. Kalau Pla
 | Unit | Nilai akhir, bobot, persentase kehadiran, pembacaan CSV dan tanggal |
 | Excel | Muat ulang data, baris baru dari Excel, isian salah, file terkunci, bentrokan, file rusak |
 | Database | Akses antarguru, percobaan menaikkan peran sendiri, pemindaian bersamaan, QR kelas lain, bobot, impor, dan log |
+| HP | Peringatan sertifikat, login, kamera simulasi, siaran ke laptop, dan penolakan akses dari jaringan |
 | Alur lengkap | Persetujuan akun sampai unduhan laporan, dengan kamera simulasi dan ukuran layar ponsel |
 
 ## Yang perlu dicoba di laptop aslinya
@@ -23,4 +24,5 @@ Semua tes memakai folder sementara, jadi data sekolah tidak tersentuh. Kalau Pla
 - [ ] Tambah 3 siswa percobaan, tutup aplikasi, buka lagi, dan pastikan datanya masih ada.
 - [ ] Buka file datanya di Microsoft Excel, ubah satu nama siswa, simpan, tutup, lalu muat ulang halaman aplikasi.
 - [ ] Cetak satu kartu QR dan pindai dengan webcam.
+- [ ] Jalankan `Jalankan SIM GURU + HP.bat`, buka di Chrome HP, lalu pindai kartunya.
 - [ ] Isi nilai, unduh PDF dan Excel, lalu cocokkan satu nilai akhir dengan hitungan tangan.

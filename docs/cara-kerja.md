@@ -14,9 +14,15 @@ Ekstrak ZIP-nya, lalu klik dua kali `Jalankan SIM GURU.bat`. Node.js sudah ada d
 - Suntingan dari Excel dibaca otomatis. Isian yang tidak sah ditolak seluruhnya, admin diberi notifikasi, dan salinannya masuk folder `cadangan`.
 - Kalau sheet yang sama berubah di aplikasi dan di Excel sekaligus, data aplikasi yang dipakai.
 
+## Membuka dari HP
+
+`Jalankan SIM GURU + HP.bat` membuka satu pintu tambahan di `https://<alamat laptop>:3443` (`lokal/hp.mjs`). Harus HTTPS karena Chrome hanya mengizinkan kamera di alamat terenkripsi. Sertifikatnya dibuat laptop itu sendiri, jadi Chrome menampilkan peringatan sampai pengguna menyetujuinya.
+
+Tanpa file itu, aplikasi hanya bisa dibuka dari laptop.
+
 ## Batasnya
 
-- Hanya bisa dibuka dari komputer itu sendiri, jadi absensi memakai webcam komputer itu, bukan ponsel.
+- HP hanya bisa membuka aplikasi selama laptop menyala dan keduanya di jaringan yang sama.
 - Memori yang dipakai sekitar 0,5 GB. Pada uji 54.000 catatan kehadiran (300 siswa, 180 hari), memorinya sekitar 1,2 GB, waktu buka 13 detik, dan aplikasi tersendat sekitar 1,4 detik saat menyimpan. Data sebesar itu kurang cocok untuk laptop dengan memori pas-pasan.
 - Perubahan dalam satu sampai beberapa detik terakhir bisa hilang kalau listrik mati mendadak.
 - Isi file Excel tidak terenkripsi. Siapa pun yang bisa membuka filenya bisa membaca datanya.

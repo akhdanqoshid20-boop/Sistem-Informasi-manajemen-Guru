@@ -11,6 +11,7 @@ async function uji(perintah) {
   if (r.status) process.exitCode = 1;
 }
 const hanya = process.argv[2];
-if (!hanya || hanya === "masuk") await uji(["playwright", "test", "tests/lokal", "--trace", "off"]);
+if (!hanya || hanya === "masuk") await uji(["playwright", "test", "tests/lokal/masuk", "--trace", "off"]);
+if (!hanya || hanya === "hp") await uji(["playwright", "test", "tests/lokal/hp", "--trace", "off"]);
 if (!hanya || hanya === "database") await uji(["vitest", "run", "--project", "integration"]);
 if (!hanya || hanya === "alur") await uji(["playwright", "test", "tests/e2e", "--trace", "off"]);

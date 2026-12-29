@@ -16,7 +16,7 @@ cpSync(".next/static", `${SISTEM}/server/.next/static`, { recursive: true });
 if (existsSync("public")) cpSync("public", `${SISTEM}/server/public`, { recursive: true });
 for (const d of ["@img", "sharp"]) rmSync(`${SISTEM}/server/node_modules/${d}`, { recursive: true, force: true });
 
-for (const f of ["akun", "layanan", "mesin", "mulai", "pekerja", "peta-sheet", "rest", "siaran", "spreadsheet", "xlsx"]) cpSync(`lokal/${f}.mjs`, `${SISTEM}/lokal/${f}.mjs`);
+for (const f of ["akun", "hp", "layanan", "mesin", "mulai", "pekerja", "peta-sheet", "rest", "siaran", "spreadsheet", "xlsx"]) cpSync(`lokal/${f}.mjs`, `${SISTEM}/lokal/${f}.mjs`);
 cpSync("lokal/database", `${SISTEM}/lokal/database`, { recursive: true });
 cpSync("node_modules/ws", `${SISTEM}/node_modules/ws`, { recursive: true });
 cpSync("node_modules/@electric-sql/pglite", `${SISTEM}/node_modules/@electric-sql/pglite`, {
@@ -26,6 +26,7 @@ cpSync("node_modules/@electric-sql/pglite", `${SISTEM}/node_modules/@electric-sq
 });
 const crlf = (dari, ke) => writeFileSync(ke, readFileSync(dari, "utf8").replace(/\r?\n/g, "\r\n"));
 crlf("lokal/JALANKAN.bat", `${OUT}/Jalankan SIM GURU.bat`);
+crlf("lokal/JALANKAN-HP.bat", `${OUT}/Jalankan SIM GURU + HP.bat`);
 crlf("lokal/BACA-DULU.txt", `${OUT}/BACA DULU.txt`);
 
 // Node.js resmi untuk Windows, dicocokkan dengan daftar SHA-256 dari nodejs.org.

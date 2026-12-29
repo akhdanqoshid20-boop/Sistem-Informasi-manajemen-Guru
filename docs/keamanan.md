@@ -13,7 +13,9 @@ Aturannya ditegakkan PostgreSQL lewat Row Level Security, hak akses tabel, dan f
 
 - Akun baru berstatus menunggu sampai disetujui admin. Email tidak diverifikasi karena aplikasi berjalan tanpa internet.
 - Pendaftar pertama di komputer itu menjadi admin. Buat akun ini sendiri sebelum laptop dipakai orang lain.
-- Layanan data hanya menerima sambungan dari komputer yang sama, dan menolak permintaan dari situs lain.
+- Layanan data menolak permintaan dari situs lain, dan hanya menerima sambungan dari komputer yang sama kecuali mode HP dinyalakan.
+- Dalam mode HP, perangkat lain di Wi-Fi itu bisa membuka halaman login. Akun pertama dan reset kata sandi tetap hanya bisa dilakukan di laptop, dan akun yang didaftarkan dari HP selalu menunggu persetujuan admin.
+- Sambungan HP terenkripsi, tetapi sertifikatnya tidak dijamin pihak lain. Orang di Wi-Fi yang sama bisa mencoba menyamar sebagai laptop Anda, jadi pakai hanya di Wi-Fi tepercaya atau hotspot sendiri.
 - Kata sandi disimpan dalam bentuk tersandi. Data lain di file Excel tidak terenkripsi, jadi akses ke laptop sama dengan akses ke semua data.
 
 ## Kartu QR
