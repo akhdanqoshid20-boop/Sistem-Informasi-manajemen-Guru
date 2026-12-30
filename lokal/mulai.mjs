@@ -1,4 +1,4 @@
-/** Titik mulai SIM GURU versi komputer: layanan data, aplikasi, lalu browser. */
+/** Titik mulai MTeacher versi komputer: layanan data, aplikasi, lalu browser. */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -9,23 +9,25 @@ const SINI = path.dirname(fileURLToPath(import.meta.url)), AKAR = path.resolve(S
 const PORT = 3210, PORT_DATA = 3211, PORT_HP = 3443, HP = process.argv.includes("--hp"), ALAMAT = `http://127.0.0.1:${PORT}`;
 const server = path.join(AKAR, "server", "server.js");
 // Di paket, folder data ada di sebelah file yang diklik dua kali.
-const folderData = process.env.SIMGURU_DATA ?? path.join(existsSync(server) ? path.dirname(AKAR) : AKAR, "Data SIM GURU");
-const bukaBrowser = () => { if (process.platform === "win32" && !process.env.SIMGURU_TANPA_BROWSER) spawn("cmd", ["/c", "start", "", HP ? `${ALAMAT}/hp` : ALAMAT], { detached: true, stdio: "ignore", windowsHide: true }).unref(); };
+const folderData = process.env.MTEACHER_DATA ?? path.join(existsSync(server) ? path.dirname(AKAR) : AKAR, "Data MTeacher");
+const bukaBrowser = () => { if (process.platform === "win32" && !process.env.MTEACHER_TANPA_BROWSER) spawn("cmd", ["/c", "start", "", HP ? `${ALAMAT}/hp` : ALAMAT], { detached: true, stdio: "ignore", windowsHide: true }).unref(); };
 const log = (s) => console.log(`[${new Date().toTimeString().slice(0, 5)}] ${s}`);
 
 const jalan = await fetch(`http://127.0.0.1:${PORT_DATA}/lokal/status`, { signal: AbortSignal.timeout(2000) }).then((r) => r.json()).catch(() => null);
-if (jalan?.aplikasi === "SIM GURU") {
-  if (HP && !jalan.hp) { console.error("\n  SIM GURU sedang berjalan tanpa sambungan HP.\n  Tutup dulu jendela SIM GURU yang lama, lalu jalankan lagi file ini.\n"); process.exit(1); }
-  console.log("SIM GURU sudah berjalan. Membuka browser..."); bukaBrowser(); process.exit(0);
+if (jalan?.aplikasi === "MTeacher") {
+  if (HP && !jalan.hp) { console.error("\n  MTeacher sedang berjalan tanpa sambungan HP.\n  Tutup dulu jendela MTeacher yang lama, lalu jalankan lagi file ini.\n"); process.exit(1); }
+  console.log("MTeacher sudah berjalan. Membuka browser..."); bukaBrowser(); process.exit(0);
 }
 
-console.log("\n  SIM GURU sedang disiapkan, tunggu sebentar...\n");
+if (jalan?.aplikasi === "SIM GURU") { console.error("\n  Versi lama (SIM GURU) masih berjalan. Tutup dulu jendelanya, lalu jalankan MTeacher lagi.\n"); process.exit(1); }
+console.log("\n  MTeacher sedang disiapkan, tunggu sebentar...\n");
 let layanan;
 try {
-  const { mulaiLayanan } = await import("./layanan.mjs");
+  const [{ mulaiLayanan }, { pakaiFolderLama }] = await Promise.all([import("./layanan.mjs"), import("./spreadsheet.mjs")]);
+  if (!process.env.MTEACHER_DATA) pakaiFolderLama(path.join(path.dirname(folderData), "Data SIM GURU"), folderData, log);
   layanan = await mulaiLayanan({ folderData, folderMigrasi: path.join(SINI, "database"), port: PORT_DATA, portAplikasi: PORT, portHp: HP ? PORT_HP : undefined, log });
 } catch (e) {
-  console.error(`\n  SIM GURU belum bisa dibuka.\n  ${e.code === "EADDRINUSE" ? `Port ${e.port ?? PORT_DATA} sedang dipakai program lain.` : e.message}\n`);
+  console.error(`\n  MTeacher belum bisa dibuka.\n  ${e.code === "EADDRINUSE" ? `Port ${e.port ?? PORT_DATA} sedang dipakai program lain.` : e.message}\n`);
   if (e.name === "GalatExcel" || /Excel/.test(e.message)) console.error(`  File Anda tidak diubah. Perbaiki bagian itu di Excel, atau pakai salinan dari folder:\n  ${path.join(folderData, "cadangan")}\n`);
   process.exit(1);
 }
@@ -45,6 +47,6 @@ if (existsSync(server)) {
   process.chdir(path.dirname(server));
   createRequire(server)(server);
   for (let i = 0; i < 60; i++) { if (await fetch(`${ALAMAT}/login`).then((r) => r.ok).catch(() => false)) break; await new Promise((r) => setTimeout(r, 500)); }
-  console.log(`\n  SIM GURU siap dipakai di ${ALAMAT}\n  ${HP ? `Di HP (Wi-Fi yang sama): ${layanan.alamatHp()[0] ?? "laptop belum tersambung ke Wi-Fi"}\n  ` : ""}Data tersimpan otomatis di: ${layanan.excel.file}\n\n  Biarkan jendela ini terbuka selama aplikasi dipakai.\n  Untuk berhenti: tekan Ctrl+C, atau tutup jendela ini.\n`);
+  console.log(`\n  MTeacher siap dipakai di ${ALAMAT}\n  ${HP ? `Di HP (Wi-Fi yang sama): ${layanan.alamatHp()[0] ?? "laptop belum tersambung ke Wi-Fi"}\n  ` : ""}Data tersimpan otomatis di: ${layanan.excel.file}\n\n  Biarkan jendela ini terbuka selama aplikasi dipakai.\n  Untuk berhenti: tekan Ctrl+C, atau tutup jendela ini.\n`);
   bukaBrowser();
 } else log(`Layanan data siap di port ${PORT_DATA}. Jalankan aplikasinya dengan: npm run dev`);

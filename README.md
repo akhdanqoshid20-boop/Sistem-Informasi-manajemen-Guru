@@ -1,24 +1,24 @@
-# SIM GURU
+# MTeacher
 
 Sistem Informasi Manajemen Guru: absensi siswa dengan kartu QR, data siswa dan kelas, pengolahan nilai, rekap, dan laporan. Jalan di laptop Windows tanpa internet, dan datanya tersimpan otomatis di file Excel.
 
 ## Menjalankan
 
-Pakai paket ZIP (`sim-guru-komputer.zip`). Node.js sudah ada di dalamnya, jadi tidak ada yang perlu dipasang.
+Pakai paket ZIP (`mteacher-komputer.zip`). Node.js sudah ada di dalamnya, jadi tidak ada yang perlu dipasang.
 
 1. Klik kanan ZIP-nya, pilih **Extract All**, lalu simpan di folder tetap.
-2. Klik dua kali **Jalankan SIM GURU.bat**. Browser terbuka sendiri.
+2. Klik dua kali **Jalankan MTeacher.bat**. Browser terbuka sendiri.
 3. Buat akun pertama. Akun ini menjadi administrator.
 
-Untuk memakai HP juga, jalankan **Jalankan SIM GURU + HP.bat** dan ikuti halaman "Buka di HP".
+Untuk memakai HP juga, jalankan **Jalankan MTeacher + HP.bat** dan ikuti halaman "Buka di HP".
 
-Datanya ada di `Data SIM GURU/Database SIM GURU.xlsx`. File itu berisi data pribadi siswa, jadi jangan diunggah ke GitHub.
+Datanya ada di `Data MTeacher/Database MTeacher.xlsx`. File itu berisi data pribadi siswa, jadi jangan diunggah ke GitHub.
 
 ZIP tidak disimpan di repo ini karena ukurannya besar. Untuk membuatnya sendiri, butuh [Node.js](https://nodejs.org) 22.2 atau lebih baru dan internet:
 
 ```bash
 npm install
-npm run paket     # hasilnya di paket-lokal/SIM GURU
+npm run paket     # hasilnya di paket-lokal/MTeacher
 ```
 
 ## Yang bisa dilakukan

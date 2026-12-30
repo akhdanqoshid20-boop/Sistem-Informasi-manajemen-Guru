@@ -1,10 +1,10 @@
 # Cara kerja dan batasnya
 
-SIM GURU jalan di satu komputer Windows tanpa internet. Datanya disimpan otomatis di `Data SIM GURU/Database SIM GURU.xlsx`.
+MTeacher jalan di satu komputer Windows tanpa internet. Datanya disimpan otomatis di `Data MTeacher/Database MTeacher.xlsx`.
 
 ## Cara memakai
 
-Ekstrak ZIP-nya, lalu klik dua kali `Jalankan SIM GURU.bat`. Node.js sudah ada di dalam paket. Panduan pengguna ada di [BACA-DULU.txt](../lokal/BACA-DULU.txt), dan aturan mengedit di Excel ada di sheet pertama file datanya.
+Ekstrak ZIP-nya, lalu klik dua kali `Jalankan MTeacher.bat`. Node.js sudah ada di dalam paket. Panduan pengguna ada di [BACA-DULU.txt](../lokal/BACA-DULU.txt), dan aturan mengedit di Excel ada di sheet pertama file datanya.
 
 ## Cara kerja
 
@@ -16,7 +16,7 @@ Ekstrak ZIP-nya, lalu klik dua kali `Jalankan SIM GURU.bat`. Node.js sudah ada d
 
 ## Membuka dari HP
 
-`Jalankan SIM GURU + HP.bat` membuka satu pintu tambahan di `https://<alamat laptop>:3443` (`lokal/hp.mjs`). Harus HTTPS karena Chrome hanya mengizinkan kamera di alamat terenkripsi. Sertifikatnya dibuat laptop itu sendiri, jadi Chrome menampilkan peringatan sampai pengguna menyetujuinya.
+`Jalankan MTeacher + HP.bat` membuka satu pintu tambahan di `https://<alamat laptop>:3443` (`lokal/hp.mjs`). Harus HTTPS karena Chrome hanya mengizinkan kamera di alamat terenkripsi. Sertifikatnya dibuat laptop itu sendiri, jadi Chrome menampilkan peringatan sampai pengguna menyetujuinya.
 
 Tanpa file itu, aplikasi hanya bisa dibuka dari laptop.
 

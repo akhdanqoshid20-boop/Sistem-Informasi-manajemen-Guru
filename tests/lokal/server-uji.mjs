@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { mulaiLayanan } from "../../lokal/layanan.mjs";
 
-const folderData = process.env.UJI_DATA ?? mkdtempSync(path.join(tmpdir(), "simguru-"));
+const folderData = process.env.UJI_DATA ?? mkdtempSync(path.join(tmpdir(), "mteacher-"));
 const layanan = await mulaiLayanan({ folderData, folderMigrasi: "lokal/database", port: 3211, portAplikasi: 3210, portHp: 3443 });
 createServer(async (req, res) => {
   let s = ""; for await (const b of req) s += b;
@@ -16,7 +16,7 @@ createServer(async (req, res) => {
   } catch (e) { res.writeHead(400).end(e.message); }
 }).listen(3299, "127.0.0.1");
 if (process.argv[2] === "aplikasi") {
-  const server = path.resolve("paket-lokal/SIM GURU/sistem/server/server.js");
+  const server = path.resolve("paket-lokal/MTeacher/sistem/server/server.js");
   Object.assign(process.env, { NODE_ENV: "production", HOSTNAME: "127.0.0.1", PORT: "3210" });
   process.chdir(path.dirname(server));
   createRequire(server)(server);

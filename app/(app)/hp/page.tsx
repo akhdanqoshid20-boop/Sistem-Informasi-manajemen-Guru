@@ -26,7 +26,7 @@ export default async function PhonePage() {
       <Card className="max-w-4xl p-5 sm:p-6">
         {!address || !svg ? (
           <EmptyState icon={Smartphone} title={status.hp ? "Laptop belum tersambung ke Wi-Fi" : "Sambungan HP belum dinyalakan"}>
-            {status.hp ? "Sambungkan laptop ke Wi-Fi, lalu muat ulang halaman ini." : "Tutup jendela SIM GURU di laptop, lalu klik dua kali \"Jalankan SIM GURU + HP.bat\"."}
+            {status.hp ? "Sambungkan laptop ke Wi-Fi, lalu muat ulang halaman ini." : "Tutup jendela MTeacher di laptop, lalu klik dua kali \"Jalankan MTeacher + HP.bat\"."}
           </EmptyState>
         ) : (
           <div className="grid gap-8 md:grid-cols-[1fr_15rem]">

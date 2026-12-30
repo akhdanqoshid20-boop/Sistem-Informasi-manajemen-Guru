@@ -1,5 +1,5 @@
 -- =====================================================================
--- SIM GURU 02: fungsi hak akses, aktivasi akun, notifikasi, jejak audit
+-- MTeacher 02: fungsi hak akses, aktivasi akun, notifikasi, jejak audit
 -- Semua fungsi SECURITY DEFINER memakai search_path kosong.
 -- =====================================================================
 
@@ -219,7 +219,7 @@ begin
     end if;
   elsif new.status = 'aktif' and old.status <> 'aktif' then
     insert into public.notifications (user_id, title, body, link)
-    values (new.id, 'Akun Anda sudah aktif', 'Selamat datang di SIM GURU.', '/dashboard');
+    values (new.id, 'Akun Anda sudah aktif', 'Selamat datang di MTeacher.', '/dashboard');
   end if;
   return null;
 end $$;

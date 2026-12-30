@@ -17,11 +17,35 @@ const ringkas = (baris, isi) => { const h = createHash("sha1"); for (const b of 
 const cap = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19).replace("T", " ").replaceAll(":", ".");
 export class GalatExcel extends Error { name = "GalatExcel"; }
 
+/** Mengganti nama lama ke nama baru. Kalau yang baru sudah ada, yang lama dibiarkan. */
+export function pindahkan(lama, baru) {
+  if (!existsSync(lama) || existsSync(baru)) return;
+  try { renameSync(lama, baru); } catch (e) {
+    if (["EBUSY", "EPERM", "EACCES"].includes(e.code)) throw new GalatExcel(`"${path.basename(lama)}" sedang dibuka. Tutup Excel, lalu jalankan MTeacher lagi.`);
+    throw e;
+  }
+}
+
+/** Memakai folder dari versi SIM GURU. Folder baru yang sudah berisi akun tidak pernah diganti; yang masih kosong disisihkan. */
+export function pakaiFolderLama(lama, baru, log = console.log) {
+  if (!existsSync(lama)) return;
+  if (existsSync(baru)) {
+    let kosong = false;
+    try { kosong = readdirSync(baru).every((n) => !n.includes("menunggu")) && !bacaXlsx(readFileSync(path.join(baru, "Database MTeacher.xlsx"))).get("Akun Login").slice(1).some((b) => b.sel.some((v) => v != null && v !== "")); } catch { /* tidak terbaca: anggap berisi */ }
+    if (!kosong) return log(`"${path.basename(baru)}" sudah berisi data, jadi "${path.basename(lama)}" tidak dipakai.`);
+    pindahkan(baru, `${baru} (kosong ${cap()})`);
+  }
+  pindahkan(lama, baru);
+  log(`Data dari "${path.basename(lama)}" sekarang ada di "${path.basename(baru)}".`);
+}
+
 export class Spreadsheet {
   constructor(db, folder, { jeda = 800, log = console.log } = {}) {
     Object.assign(this, { db, folder, jeda, log, kotor: new Set(), diubah: new Set(), dasar: new Map(), tunggu: new Map(), no: 0, terkunci: false, versi: 0, antre: Promise.resolve() });
-    this.file = path.join(folder, "Database SIM GURU.xlsx");
-    this.sementara = path.join(folder, "Database SIM GURU (menunggu Excel ditutup).xlsx");
+    this.file = path.join(folder, "Database MTeacher.xlsx");
+    this.sementara = path.join(folder, "Database MTeacher (menunggu Excel ditutup).xlsx");
+    // Data dari versi yang masih bernama SIM GURU.
+    for (const [lama, baru] of [["Database SIM GURU.xlsx", this.file], ["Database SIM GURU (menunggu Excel ditutup).xlsx", this.sementara]]) pindahkan(path.join(folder, lama), baru);
     this.cadangan = path.join(folder, "cadangan");
     mkdirSync(this.cadangan, { recursive: true });
   }

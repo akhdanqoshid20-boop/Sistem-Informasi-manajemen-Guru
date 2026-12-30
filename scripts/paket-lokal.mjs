@@ -1,17 +1,17 @@
-/** Membuat paket-lokal/SIM GURU untuk Windows, lengkap dengan Node.js-nya: npm run paket */
+/** Membuat paket-lokal/MTeacher untuk Windows, lengkap dengan Node.js-nya: npm run paket */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const NODE = "v22.24.0", OUT = "paket-lokal/SIM GURU", SISTEM = `${OUT}/sistem`;
+const NODE = "v22.24.0", OUT = "paket-lokal/MTeacher", SISTEM = `${OUT}/sistem`;
 // Data yang sempat dibuat di dalam folder paket tidak boleh ikut terhapus.
-if (existsSync(`${OUT}/Data SIM GURU`)) throw new Error(`Pindahkan dulu folder "${OUT}/Data SIM GURU", lalu ulangi.`);
+if (existsSync(`${OUT}/Data MTeacher`)) throw new Error(`Pindahkan dulu folder "${OUT}/Data MTeacher", lalu ulangi.`);
 rmSync(OUT, { recursive: true, force: true });
 process.loadEnvFile("lokal/lokal.env");
 execFileSync(process.execPath, ["node_modules/next/dist/bin/next", "build"], { stdio: "inherit" });
 
-cpSync(".next/standalone", `${SISTEM}/server`, { recursive: true, dereference: true, filter: (f) => !/[\\/](?:Data SIM GURU|paket-lokal|\.env[^\\/]*)$/.test(f) });
+cpSync(".next/standalone", `${SISTEM}/server`, { recursive: true, dereference: true, filter: (f) => !/[\\/](?:Data MTeacher|paket-lokal|\.env[^\\/]*)$/.test(f) });
 cpSync(".next/static", `${SISTEM}/server/.next/static`, { recursive: true });
 if (existsSync("public")) cpSync("public", `${SISTEM}/server/public`, { recursive: true });
 for (const d of ["@img", "sharp"]) rmSync(`${SISTEM}/server/node_modules/${d}`, { recursive: true, force: true });
@@ -25,8 +25,8 @@ cpSync("node_modules/@electric-sql/pglite", `${SISTEM}/node_modules/@electric-sq
   filter: (f) => !/\.(map|cjs|cts|d\.ts|md)$/.test(f) && (!f.endsWith(".tar.gz") || f.endsWith("pgcrypto.tar.gz")) && !/[\\/]dist[\\/](live|worker|node-postgres|vector|pg_\w+)$/.test(f),
 });
 const crlf = (dari, ke) => writeFileSync(ke, readFileSync(dari, "utf8").replace(/\r?\n/g, "\r\n"));
-crlf("lokal/JALANKAN.bat", `${OUT}/Jalankan SIM GURU.bat`);
-crlf("lokal/JALANKAN-HP.bat", `${OUT}/Jalankan SIM GURU + HP.bat`);
+crlf("lokal/JALANKAN.bat", `${OUT}/Jalankan MTeacher.bat`);
+crlf("lokal/JALANKAN-HP.bat", `${OUT}/Jalankan MTeacher + HP.bat`);
 crlf("lokal/BACA-DULU.txt", `${OUT}/BACA DULU.txt`);
 
 // Node.js resmi untuk Windows, dicocokkan dengan daftar SHA-256 dari nodejs.org.

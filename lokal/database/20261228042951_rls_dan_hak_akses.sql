@@ -1,5 +1,5 @@
 -- =====================================================================
--- SIM GURU 03: Row Level Security dan GRANT
+-- MTeacher 03: Row Level Security dan GRANT
 -- Dua lapis: GRANT menentukan operasi apa yang mungkin, RLS menentukan baris mana.
 -- Operasi yang punya aturan bisnis (absensi, nilai, siswa, akun) tidak diberi
 -- hak tulis langsung; semuanya lewat fungsi di migration 04.

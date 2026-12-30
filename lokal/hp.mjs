@@ -16,10 +16,10 @@ const hex = (s) => Buffer.from(s, "hex"), SEQ = 0x30;
 function buatSertifikat(tahun = 5) {
   const { publicKey, privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
   const algo = der(SEQ, der(6, hex("2a8648ce3d040302")));
-  const nama = der(SEQ, der(0x31, der(SEQ, der(6, hex("550403")), der(0x0c, Buffer.from("SIM GURU")))));
+  const nama = der(SEQ, der(0x31, der(SEQ, der(6, hex("550403")), der(0x0c, Buffer.from("MTeacher")))));
   const waktu = (t) => der(0x17, Buffer.from(`${new Date(t).toISOString().replace(/[-:T]/g, "").slice(2, 14)}Z`));
   const seri = randomBytes(16); seri[0] = (seri[0] & 0x7f) | 0x40;
-  const san = der(SEQ, der(6, hex("551d11")), der(4, der(SEQ, der(0x82, Buffer.from("simguru.local")))));
+  const san = der(SEQ, der(6, hex("551d11")), der(4, der(SEQ, der(0x82, Buffer.from("mteacher.local")))));
   const isi = der(SEQ, der(0xa0, der(2, Buffer.from([2]))), der(2, seri), algo, nama, der(SEQ, waktu(Date.now() - 86400000), waktu(Date.now() + tahun * 365 * 86400000)), nama,
     publicKey.export({ type: "spki", format: "der" }), der(0xa3, der(SEQ, san)));
   const cert = der(SEQ, isi, algo, der(3, Buffer.from([0]), sign("sha256", isi, privateKey)));
@@ -72,7 +72,7 @@ export async function bukaPintuHp({ folderData, port, portAplikasi, jawab, pasan
       r.pipe(res);
       r.on("error", () => res.destroy());
     });
-    terus.on("error", () => { if (res.headersSent) res.destroy(); else res.writeHead(502, { "content-type": "text/plain; charset=utf-8" }).end("SIM GURU di laptop belum siap. Coba lagi sebentar."); });
+    terus.on("error", () => { if (res.headersSent) res.destroy(); else res.writeHead(502, { "content-type": "text/plain; charset=utf-8" }).end("MTeacher di laptop belum siap. Coba lagi sebentar."); });
     res.on("close", () => terus.destroy());
     req.pipe(terus);
   });

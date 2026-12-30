@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title SIM GURU + HP
+title MTeacher + HP
 cd /d "%~dp0"
 if not exist "sistem\node.exe" (
   echo.

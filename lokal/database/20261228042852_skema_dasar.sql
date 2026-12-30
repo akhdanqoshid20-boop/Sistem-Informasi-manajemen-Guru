@@ -1,5 +1,5 @@
 -- =====================================================================
--- SIM GURU 01: tipe, tabel, constraint, dan index
+-- MTeacher 01: tipe, tabel, constraint, dan index
 -- Satu database dipakai untuk satu sekolah.
 -- =====================================================================
 create extension if not exists pgcrypto with schema extensions;

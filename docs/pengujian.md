@@ -20,9 +20,9 @@ Semua tes memakai folder sementara, jadi data sekolah tidak tersentuh. Kalau Pla
 
 ## Yang perlu dicoba di laptop aslinya
 
-- [ ] Klik dua kali `Jalankan SIM GURU.bat`, lalu buat akun admin.
+- [ ] Klik dua kali `Jalankan MTeacher.bat`, lalu buat akun admin.
 - [ ] Tambah 3 siswa percobaan, tutup aplikasi, buka lagi, dan pastikan datanya masih ada.
 - [ ] Buka file datanya di Microsoft Excel, ubah satu nama siswa, simpan, tutup, lalu muat ulang halaman aplikasi.
 - [ ] Cetak satu kartu QR dan pindai dengan webcam.
-- [ ] Jalankan `Jalankan SIM GURU + HP.bat`, buka di Chrome HP, lalu pindai kartunya.
+- [ ] Jalankan `Jalankan MTeacher + HP.bat`, buka di Chrome HP, lalu pindai kartunya.
 - [ ] Isi nilai, unduh PDF dan Excel, lalu cocokkan satu nilai akhir dengan hitungan tangan.

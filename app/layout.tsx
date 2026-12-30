@@ -4,7 +4,7 @@ import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "SIM GURU", template: "%s | SIM GURU" },
+  title: { default: "MTeacher", template: "%s | MTeacher" },
   description: "Sistem Informasi Manajemen Guru: absensi QR, data siswa, dan pengolahan nilai.",
   robots: { index: false, follow: false },
 };

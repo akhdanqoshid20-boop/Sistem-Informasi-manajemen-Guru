@@ -21,7 +21,7 @@ export function LocalLogin({ next, firstRun }: { next: string; firstRun: boolean
     const res = register ? await auth.signUp({ ...credentials, options: { data: { full_name: get("full_name") } } }) : await auth.signInWithPassword(credentials);
     if (res.error) {
       setPending(false);
-      setError(res.error.status ? res.error.message : "Layanan data tidak menjawab. Pastikan jendela SIM GURU masih terbuka.");
+      setError(res.error.status ? res.error.message : "Layanan data tidak menjawab. Pastikan jendela MTeacher masih terbuka.");
       return;
     }
     // Muat penuh supaya server membaca cookie sesi yang baru.

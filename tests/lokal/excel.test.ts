@@ -1,13 +1,14 @@
-import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import ExcelJS from "exceljs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { mulaiLayanan } from "../../lokal/layanan.mjs";
+import { pakaiFolderLama } from "../../lokal/spreadsheet.mjs";
 import { bacaXlsx, padatkan, xmlSheet } from "../../lokal/xlsx.mjs";
 
-const folderData = mkdtempSync(path.join(tmpdir(), "simguru-uji-"));
-const FILE = path.join(folderData, "Database SIM GURU.xlsx"), SEMENTARA = path.join(folderData, "Database SIM GURU (menunggu Excel ditutup).xlsx");
+const folderData = mkdtempSync(path.join(tmpdir(), "mteacher-uji-"));
+const FILE = path.join(folderData, "Database MTeacher.xlsx"), SEMENTARA = path.join(folderData, "Database MTeacher (menunggu Excel ditutup).xlsx");
 const catatan: string[] = [];
 let l: Awaited<ReturnType<typeof mulaiLayanan>>;
 const buka = async () => { l = await mulaiLayanan({ folderData, folderMigrasi: "lokal/database", port: 3221, portAplikasi: 3220, log: (s: string) => catatan.push(s), jeda: 50 }); };
@@ -107,6 +108,29 @@ describe("file Excel sebagai database", () => {
     await buka();
     expect(await sql("select count(*) from subjects where code = 'IPA'")).toBe("1");
     expect(existsSync(SEMENTARA)).toBe(false);
+  });
+
+  it("data dari versi yang bernama SIM GURU ikut terbaca", async () => {
+    await l.tutup();
+    const lama = path.join(folderData, "Database SIM GURU.xlsx");
+    renameSync(FILE, lama);
+    await buka();
+    expect(await sql("select count(*) from students")).toBe("3");
+    expect([existsSync(FILE), existsSync(lama)]).toEqual([true, false]);
+  });
+
+  it("folder SIM GURU menggantikan folder baru yang kosong, tetapi tidak yang sudah berisi akun", async () => {
+    const induk = mkdtempSync(path.join(tmpdir(), "mteacher-pindah-")), lama = path.join(induk, "Data SIM GURU"), baru = path.join(induk, "Data MTeacher");
+    const kosong = await mulaiLayanan({ folderData: baru, folderMigrasi: "lokal/database", port: 3231, portAplikasi: 3230, log: () => {}, jeda: 50 });
+    await kosong.tutup();
+    mkdirSync(lama); writeFileSync(path.join(lama, "tanda.txt"), "lama");
+    pakaiFolderLama(lama, baru, () => {});
+    expect([existsSync(path.join(baru, "tanda.txt")), existsSync(lama), readdirSync(induk).length]).toEqual([true, false, 2]);
+
+    cpSync(FILE, path.join(baru, "Database MTeacher.xlsx"));
+    mkdirSync(lama);
+    pakaiFolderLama(lama, baru, () => {});
+    expect([existsSync(path.join(baru, "tanda.txt")), existsSync(lama)]).toEqual([true, true]);
   });
 
   it("file rusak menghentikan aplikasi tanpa menyentuh filenya", async () => {

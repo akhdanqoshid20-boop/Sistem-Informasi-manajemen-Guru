@@ -23,7 +23,7 @@ export function Nav({ onNavigate, mobile }: { onNavigate?: () => void; mobile?: 
   return (
     <div className="flex h-full flex-col bg-navy-deep px-3 py-5 text-white">
       <Link href="/dashboard" onClick={onNavigate} className="mb-7 flex items-center gap-3 px-2 text-lg font-extrabold tracking-tight">
-        <LogoMark light /> SIM GURU
+        <LogoMark light /> MTeacher
       </Link>
       <nav aria-label="Menu utama" className="space-y-1">
         {ITEMS.map(({ href, label, icon: Icon }) => {

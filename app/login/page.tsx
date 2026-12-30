@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
       <section className="hidden flex-col justify-between bg-navy-deep p-12 text-white lg:flex">
-        <div className="flex items-center gap-3 text-lg font-extrabold"><LogoMark light /> SIM GURU</div>
+        <div className="flex items-center gap-3 text-lg font-extrabold"><LogoMark light /> MTeacher</div>
         <div>
           <div aria-hidden className="mb-10 grid w-full max-w-md grid-cols-9 gap-2">
             {[...SEATS].map((s, i) => (
@@ -41,7 +41,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <section className="flex flex-col justify-center px-6 py-12 sm:px-16">
         <div className="mx-auto w-full max-w-sm">
           <LogoMark className="mb-6 size-12 lg:hidden" />
-          <h1 className="text-3xl font-extrabold tracking-tight text-primary">Masuk ke SIM GURU</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-primary">Masuk ke MTeacher</h1>
           <LocalLogin next={target} firstRun={await isFirstRun()} />
         </div>
       </section>

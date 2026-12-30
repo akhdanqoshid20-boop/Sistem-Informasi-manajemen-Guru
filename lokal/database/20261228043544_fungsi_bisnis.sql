@@ -1,5 +1,5 @@
 -- =====================================================================
--- SIM GURU 04: fungsi yang dipanggil aplikasi (RPC)
+-- MTeacher 04: fungsi yang dipanggil aplikasi (RPC)
 -- Setiap fungsi SECURITY DEFINER memeriksa hak akses sendiri di baris awal.
 -- Fungsi laporan memakai SECURITY INVOKER sehingga RLS tetap berlaku.
 -- =====================================================================

@@ -1,4 +1,4 @@
-/** Menerjemahkan permintaan supabase-js menjadi SQL. Hanya bagian PostgREST yang dipakai SIM GURU. */
+/** Menerjemahkan permintaan supabase-js menjadi SQL. Hanya bagian PostgREST yang dipakai MTeacher. */
 import { sebagai } from "./mesin.mjs";
 
 export class Galat extends Error {

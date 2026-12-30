@@ -1,9 +1,9 @@
-SIM GURU VERSI KOMPUTER
+MTeacher VERSI KOMPUTER
 Data tersimpan otomatis di file Excel. Tidak perlu internet, tidak perlu memasang apa pun.
 
 CARA MENJALANKAN
 1. Klik kanan file ZIP, pilih "Extract All", simpan di folder tetap, misalnya Documents.
-2. Buka foldernya, lalu klik dua kali "Jalankan SIM GURU.bat".
+2. Buka foldernya, lalu klik dua kali "Jalankan MTeacher.bat".
    Kalau Windows menampilkan peringatan, itu karena file ini tidak bertanda tangan penerbit.
    Pilih "More info" lalu "Run anyway" kalau Anda mendapat ZIP ini dari sumber yang Anda percaya.
 3. Tunggu sebentar. Browser terbuka sendiri di http://127.0.0.1:3210
@@ -14,7 +14,7 @@ Biarkan jendela hitamnya terbuka selama aplikasi dipakai. Untuk berhenti, tekan 
 MEMBUKA DI HP (CHROME)
 Laptop tetap menyala dan menyimpan datanya. HP hanya menjadi layar dan kamera.
 1. Buat akun administrator di laptop dulu.
-2. Tutup jendela SIM GURU, lalu klik dua kali "Jalankan SIM GURU + HP.bat".
+2. Tutup jendela MTeacher, lalu klik dua kali "Jalankan MTeacher + HP.bat".
    Kalau Windows Firewall bertanya, centang jaringan pribadi (Private) lalu pilih "Allow access".
 3. Sambungkan HP ke Wi-Fi yang sama dengan laptop.
 4. Halaman "Buka di HP" muncul di laptop. Pindai kodenya dengan kamera HP.
@@ -25,17 +25,19 @@ Pakai hanya di Wi-Fi yang Anda percaya, bukan Wi-Fi umum.
 Tidak terbuka? Nyalakan hotspot di HP, lalu sambungkan laptop ke hotspot itu.
 
 DI MANA DATANYA?
-Data SIM GURU\Database SIM GURU.xlsx
+Data MTeacher\Database MTeacher.xlsx
 Boleh dibuka dan diedit di Excel. Baca sheet pertamanya dulu.
 Kalau Excel sedang terbuka, aplikasi tetap bisa dipakai. Perubahannya masuk ke file itu setelah Excel ditutup.
 
 CADANGAN
-Setiap hari dibuat satu salinan otomatis di "Data SIM GURU\cadangan" (30 hari terakhir).
-Salin juga folder "Data SIM GURU" ke flashdisk secara berkala, untuk berjaga-jaga kalau laptop rusak.
-Untuk memulihkan: tutup aplikasi, lalu ganti Database SIM GURU.xlsx dengan salinan yang dipilih.
+Setiap hari dibuat satu salinan otomatis di "Data MTeacher\cadangan" (30 hari terakhir).
+Salin juga folder "Data MTeacher" ke flashdisk secara berkala, untuk berjaga-jaga kalau laptop rusak.
+Untuk memulihkan: tutup aplikasi, lalu ganti Database MTeacher.xlsx dengan salinan yang dipilih.
 
 PINDAH KOMPUTER ATAU PASANG VERSI BARU
-Salin folder "Data SIM GURU" ke folder SIM GURU yang baru.
+Salin folder "Data MTeacher" ke folder MTeacher yang baru.
+Dari versi yang masih bernama SIM GURU: tutup aplikasinya, lalu salin folder "Data SIM GURU" ke folder MTeacher,
+lalu jalankan seperti biasa. Namanya diganti otomatis dan isinya tetap.
 
 BATASNYA
 HP hanya bisa dipakai selama laptop menyala, aplikasinya berjalan, dan keduanya di jaringan yang sama.

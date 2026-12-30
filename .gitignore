@@ -42,4 +42,5 @@ next-env.d.ts
 /playwright-report/
 /tests/e2e/.tmp/
 /paket-lokal/
+/Data MTeacher*/
 /Data SIM GURU/
