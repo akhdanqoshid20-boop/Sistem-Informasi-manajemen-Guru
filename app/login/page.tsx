@@ -41,7 +41,6 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <section className="flex flex-col justify-center px-6 py-12 sm:px-16">
         <div className="mx-auto w-full max-w-sm">
           <LogoMark className="mb-6 size-12 lg:hidden" />
-          <h1 className="text-3xl font-extrabold tracking-tight text-primary">Masuk ke MTeacher</h1>
           <LocalLogin next={target} firstRun={await isFirstRun()} />
         </div>
       </section>

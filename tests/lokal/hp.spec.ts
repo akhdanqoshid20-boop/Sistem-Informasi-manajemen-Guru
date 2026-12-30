@@ -53,7 +53,7 @@ test("HP lewat Wi-Fi: login, kamera, dan absensi langsung muncul di laptop", asy
 
   // Email undangan yang didaftarkan orang lain dari jaringan tidak langsung mendapat akses.
   await p.goto(`${alamat}/login`);
-  await p.getByRole("button", { name: "Daftar" }).click();
+  await p.getByRole("radio", { name: "Daftar" }).check();
   await daftar(p, "Mengaku Admin", "undangan@uji.test");
   await expect(p).toHaveURL(`${alamat}/menunggu`);
   expect(sql("select role || '/' || status from profiles where email = 'undangan@uji.test'")).toBe("guru/menunggu");
