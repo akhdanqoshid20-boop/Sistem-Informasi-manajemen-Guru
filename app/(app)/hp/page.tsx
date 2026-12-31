@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { toString } from "qrcode";
 import { EmptyState, PageHeader } from "@/components/shared/states";
 import { Card } from "@/components/ui/card";
+import { PhoneButton } from "./phone-button";
 import { requireProfile } from "@/lib/auth";
 import { supabaseEnv } from "@/lib/env";
 
@@ -17,7 +18,7 @@ const STEPS = [
 
 export default async function PhonePage() {
   await requireProfile();
-  const status = (await (await fetch(`${supabaseEnv().url}/lokal/status`, { cache: "no-store" })).json()) as { hp: string[] | null; mac: boolean };
+  const status = (await (await fetch(`${supabaseEnv().url}/lokal/status`, { cache: "no-store" })).json()) as { hp: string[] | null; mac: boolean; aplikasi_desktop: boolean };
   const [address, ...others] = status.hp ?? [];
   const svg = address && await toString(address, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
   return (
@@ -25,8 +26,8 @@ export default async function PhonePage() {
       <PageHeader title="Buka di HP" description="Pakai kamera HP untuk absensi. Datanya tetap tersimpan di laptop." />
       <Card className="max-w-4xl p-5 sm:p-6">
         {!address || !svg ? (
-          <EmptyState icon={Smartphone} title={status.hp ? "Laptop belum tersambung ke Wi-Fi" : "Sambungan HP belum dinyalakan"}>
-            {status.hp ? "Sambungkan laptop ke Wi-Fi, lalu muat ulang halaman ini." : "Tutup jendela MTeacher di laptop, lalu klik dua kali \"Jalankan MTeacher + HP".concat(status.mac ? ".command" : ".bat", "\".")}
+          <EmptyState icon={Smartphone} action={!status.hp && status.aplikasi_desktop && <PhoneButton />} title={status.hp ? "Laptop belum tersambung ke Wi-Fi" : "Sambungan HP belum dinyalakan"}>
+            {status.hp ? "Sambungkan laptop ke Wi-Fi, lalu muat ulang halaman ini." : status.aplikasi_desktop ? "Nyalakan hanya saat diperlukan, dan di Wi-Fi yang Anda percaya." : `Tutup jendela MTeacher di laptop, lalu klik dua kali "Jalankan MTeacher + HP${status.mac ? ".command" : ".bat"}".`}
           </EmptyState>
         ) : (
           <div className="grid gap-8 md:grid-cols-[1fr_15rem]">

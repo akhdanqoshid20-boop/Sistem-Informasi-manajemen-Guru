@@ -2,26 +2,34 @@
 
 Sistem Informasi Manajemen Guru: absensi siswa dengan kartu QR, data siswa dan kelas, pengolahan nilai, rekap, dan laporan. Jalan di Windows dan Mac chip Apple (M1 ke atas) tanpa internet, dan datanya tersimpan otomatis di file Excel.
 
-## Menjalankan
+## Memasang
 
-Pakai paket ZIP (`mteacher-komputer.zip`). Node.js sudah ada di dalamnya, jadi tidak ada yang perlu dipasang.
+Unduh dari [halaman rilis](https://github.com/akhdanqoshid20-boop/Sistem-Informasi-manajemen-Guru/releases/latest):
 
-1. Klik kanan ZIP-nya, pilih **Extract All**, lalu simpan di folder tetap.
-2. Klik dua kali **Jalankan MTeacher.bat**. Browser terbuka sendiri.
-3. Buat akun pertama. Akun ini menjadi administrator.
+| Komputer | Berkas | Cara memasang |
+| --- | --- | --- |
+| Windows 10 atau 11 (64-bit) | `MTeacher-Windows.exe` | Klik dua kali. MTeacher terpasang dan muncul di Desktop. |
+| Mac chip Apple (M1 ke atas) | `MTeacher-Mac.dmg` | Buka, lalu seret MTeacher ke folder Applications. |
 
-**Di Mac** (`mteacher-mac.zip`): klik dua kali ZIP-nya, lalu jalankan **Jalankan MTeacher.command**. Saat pertama kali dibuka, macOS meminta persetujuan di Privasi & Keamanan. Langkahnya ada di [panduan Mac](lokal/BACA-DULU-MAC.txt).
+Aplikasinya belum bertanda tangan penerbit, jadi Windows dan macOS meminta persetujuan saat pertama kali dibuka. Langkahnya ada di [catatan rilis](desktop/CATATAN-RILIS.md).
 
-Untuk memakai HP juga, jalankan **Jalankan MTeacher + HP** (.bat di Windows, .command di Mac) dan ikuti halaman "Buka di HP".
+Akun pertama yang didaftarkan menjadi administrator. Untuk memakai HP juga, buka menu akun, **Buka di HP**, lalu **Izinkan akses dari HP**.
 
-Datanya ada di `Data MTeacher/Database MTeacher.xlsx`. File itu berisi data pribadi siswa, jadi jangan diunggah ke GitHub.
+Datanya ada di folder `MTeacher/Data MTeacher` di folder pengguna, dalam file `Database MTeacher.xlsx`. File itu berisi data pribadi siswa, jadi jangan diunggah ke GitHub.
 
-ZIP tidak disimpan di repo ini karena ukurannya besar. Untuk membuatnya sendiri, butuh [Node.js](https://nodejs.org) 22.2 atau lebih baru dan internet:
+## Membuat sendiri
+
+Butuh [Node.js](https://nodejs.org) 22.12 atau lebih baru dan internet:
 
 ```bash
 npm install
-npm run paket     # hasilnya di paket-lokal/MTeacher (Windows) dan paket-lokal/macos/MTeacher (Mac)
+npm run paket                                    # versi ZIP, sekaligus isi aplikasinya
+cd desktop && npm install && npm run buat        # .exe di Windows, .dmg di Mac
 ```
+
+Versi ZIP dijalankan lewat browser tanpa dipasang. Panduannya: [Windows](lokal/BACA-DULU.txt) dan [Mac](lokal/BACA-DULU-MAC.txt).
+
+Untuk merilis, naikkan `version` di `desktop/package.json`, perbarui catatan rilis, lalu push ke `main`. GitHub Actions menguji di Windows dan Mac, lalu menerbitkannya kalau semuanya lulus.
 
 ## Yang bisa dilakukan
 
@@ -57,6 +65,7 @@ services/       pembacaan data
 lib/            sesi, klien data, pesan error
 utils/          perhitungan nilai, kehadiran, impor, ekspor
 types/          tipe database
+desktop/        jendela aplikasi untuk Windows dan Mac (Electron)
 lokal/          layanan data, login, sinkronisasi Excel, dan skema SQL
 scripts/        pembuat paket Windows dan Mac
 tests/          unit, lokal (Excel), integration, e2e

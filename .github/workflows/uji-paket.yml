@@ -1,9 +1,9 @@
-name: Uji paket Mac dan Windows
+name: Uji dan rilis
 on:
   workflow_dispatch:
   push:
     branches: [main, "claude/**"]
-    paths: ["lokal/**", "scripts/**", "tests/**", "app/**", "package-lock.json", ".github/workflows/uji-paket.yml"]
+    paths: ["lokal/**", "scripts/**", "desktop/**", "tests/**", "app/**", "package-lock.json", ".github/workflows/uji-paket.yml"]
 permissions: { contents: read }
 concurrency: { group: "uji-paket-${{ github.sha }}" }
 jobs:
@@ -62,3 +62,60 @@ jobs:
       - if: failure()
         uses: actions/upload-artifact@v4
         with: { name: "gagal-${{ matrix.os }}-${{ matrix.uji }}", path: test-results, retention-days: 1, if-no-files-found: ignore }
+  aplikasi:
+    needs: buat
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-latest, windows-latest] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults: { run: { shell: bash } }
+    env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm, cache-dependency-path: "**/package-lock.json" }
+      - run: npm ci
+      - run: npm ci
+        working-directory: desktop
+      - uses: actions/download-artifact@v5
+        with: { name: paket }
+      - run: mkdir -p paket-lokal && unzip -q windows.zip -d paket-lokal
+      - run: npm run buat
+        working-directory: desktop
+      - name: Pasang dan coba di Mac
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach -nobrowse -mountpoint /tmp/dmg paket-lokal/aplikasi/MTeacher-Mac.dmg
+          ls -la /tmp/dmg; cp -R /tmp/dmg/MTeacher.app /Applications/; hdiutil detach /tmp/dmg
+          codesign --verify --deep --strict --verbose=2 /Applications/MTeacher.app
+          codesign -dv /Applications/MTeacher.app 2>&1 | grep -E "Signature|Identifier"
+          file /Applications/MTeacher.app/Contents/MacOS/MTeacher
+          plutil -p /Applications/MTeacher.app/Contents/Info.plist | grep -E "Camera|MinimumSystem|ShortVersion"
+          node tests/desktop/aplikasi.mjs /Applications/MTeacher.app/Contents/MacOS/MTeacher
+      - name: Pasang dan coba di Windows
+        if: runner.os == 'Windows'
+        run: |
+          powershell -Command "Start-Process -Wait paket-lokal/aplikasi/MTeacher-Windows.exe -ArgumentList '/S'"
+          EXE=$(find "$(cygpath "$LOCALAPPDATA")/Programs" -name MTeacher.exe | head -1); echo "$EXE"
+          ls "$(cygpath "$USERPROFILE")/Desktop" | grep MTeacher
+          node tests/desktop/aplikasi.mjs "$(cygpath -w "$EXE")"
+      - uses: actions/upload-artifact@v4
+        with: { name: "aplikasi-${{ runner.os }}", path: "paket-lokal/aplikasi/MTeacher-*.*", retention-days: 7, if-no-files-found: error }
+  rilis:
+    needs: [coba, aplikasi]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { pattern: "aplikasi-*", merge-multiple: true, path: berkas }
+      # Rilis baru dibuat hanya kalau nomor versi di desktop/package.json dinaikkan.
+      - run: |
+          V="v$(node -p 'require("./desktop/package.json").version')"
+          if gh release view "$V" >/dev/null 2>&1; then echo "$V sudah dirilis."; exit 0; fi
+          cd berkas && sha256sum MTeacher-Windows.exe MTeacher-Mac.dmg > SHA256SUMS.txt && cat SHA256SUMS.txt
+          gh release create "$V" MTeacher-Windows.exe MTeacher-Mac.dmg SHA256SUMS.txt --target "$GITHUB_SHA" --title "MTeacher ${V#v}" --notes-file ../desktop/CATATAN-RILIS.md

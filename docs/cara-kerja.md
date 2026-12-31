@@ -4,7 +4,9 @@ MTeacher jalan di satu komputer Windows atau Mac chip Apple tanpa internet. Data
 
 ## Cara memakai
 
-Ekstrak ZIP-nya, lalu klik dua kali `Jalankan MTeacher.bat`. Node.js sudah ada di dalam paket. Panduan pengguna ada di [BACA-DULU.txt](../lokal/BACA-DULU.txt), dan aturan mengedit di Excel ada di sheet pertama file datanya.
+Aplikasi terpasang (`desktop/utama.mjs`) menjalankan `lokal/mulai.mjs` di belakang layar, lalu menampilkannya di jendela sendiri. Datanya di `MTeacher/Data MTeacher` di folder pengguna, supaya tidak ikut terunggah OneDrive atau iCloud dan tidak hilang saat aplikasi diperbarui.
+
+Versi ZIP: ekstrak, lalu klik dua kali `Jalankan MTeacher.bat`. Node.js sudah ada di dalam paket. Panduan pengguna ada di [BACA-DULU.txt](../lokal/BACA-DULU.txt), dan aturan mengedit di Excel ada di sheet pertama file datanya.
 
 ## Cara kerja
 

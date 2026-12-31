@@ -1,0 +1,87 @@
+{
+  "name": "mteacher-desktop",
+  "productName": "MTeacher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Absensi QR dan pengolahan nilai untuk guru",
+  "author": "MTeacher",
+  "type": "module",
+  "main": "utama.mjs",
+  "scripts": {
+    "coba": "electron .",
+    "buat": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "id.mteacher.app",
+    "copyright": "MTeacher",
+    "directories": {
+      "output": "../paket-lokal/aplikasi",
+      "buildResources": "aset"
+    },
+    "files": [
+      "utama.mjs",
+      "pramuat.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "../paket-lokal/MTeacher/sistem",
+        "to": "sistem",
+        "filter": [
+          "**/*",
+          "!node.exe",
+          "!LISENSI-NODE.txt"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "aset/ikon.png"
+    },
+    "nsis": {
+      "artifactName": "MTeacher-Windows.exe",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "language": "1057",
+      "installerLanguages": [
+        "id_ID"
+      ],
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "aset/ikon.png",
+      "category": "public.app-category.education",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSCameraUsageDescription": "Kamera dipakai untuk memindai kartu QR siswa saat absensi."
+      }
+    },
+    "dmg": {
+      "artifactName": "MTeacher-Mac.dmg",
+      "title": "MTeacher",
+      "sign": false
+    },
+    "publish": null
+  }
+}
