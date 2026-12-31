@@ -58,5 +58,7 @@ jobs:
       - if: matrix.uji != 'paket' && matrix.uji != 'unit'
         run: npm run test:e2e -- ${{ matrix.uji }}
       - if: failure()
+        run: find test-results -name error-context.md -exec cat {} + || true
+      - if: failure()
         uses: actions/upload-artifact@v4
         with: { name: "gagal-${{ matrix.os }}-${{ matrix.uji }}", path: test-results, retention-days: 1, if-no-files-found: ignore }

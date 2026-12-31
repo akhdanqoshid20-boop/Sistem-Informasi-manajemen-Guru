@@ -105,7 +105,7 @@ test("impor Excel, tambah manual, cari, edit, ekspor, dan hapus siswa", async ()
   await expect(async () => {
     await admin.locator("input[type=file]").setInputFiles(`${TMP}/siswa.xlsx`);
     await expect(admin.getByText('Kelas "XII-Z" belum ada')).toBeVisible({ timeout: 3000 });
-  }).toPass({ timeout: 20_000 });
+  }).toPass({ timeout: 20_000 }).catch((e) => { throw new Error(`${e.message}\nGalat di halaman: ${problems.join(" | ") || "tidak ada"}`); });
   await shot(admin, "04-impor");
   await admin.getByRole("button", { name: "Simpan 9 siswa" }).click();
   await expect(admin.getByText("9 siswa baru, 0 diperbarui, 0 gagal.")).toBeVisible();
