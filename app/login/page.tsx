@@ -32,10 +32,10 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
               <span key={i} className="aspect-square rounded-md" style={{ background: s === "1" ? "#059669" : s === "2" ? "#F59E0B" : "#24406f" }} />
             ))}
           </div>
-          <p className="max-w-md text-3xl font-extrabold leading-tight tracking-tight">Absen satu kelas selesai sebelum pelajaran dimulai.</p>
-          <p className="mt-4 max-w-md text-navy-soft">Pindai kartu siswa, isi nilai, dan rekapnya langsung jadi.</p>
+          <p className="max-w-md text-3xl font-extrabold leading-tight tracking-tight">Absen praktis sebelum pelajaran dimulai.</p>
+          <p className="mt-4 max-w-md text-navy-soft">Pindai QR, isi nilai, dan rekap langsung.</p>
         </div>
-        <p className="text-sm text-navy-soft">Sistem Informasi Manajemen Guru</p>
+        <p className="text-sm text-navy-soft">Sistem Informasi Manajemen Guru - by Akhdanqoshid</p>
       </section>
 
       <section className="flex flex-col justify-center px-6 py-12 sm:px-16">
