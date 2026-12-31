@@ -31,7 +31,7 @@ jobs:
       - name: Pakai aplikasinya sambil direkam
         timeout-minutes: 6
         run: |
-          pkill -x 'System Settings' || true; pkill CoreServicesUIAgent || true
+          pkill -x 'System Settings' || true; pkill -9 -f CoreServicesUIAgent || true; pkill -9 -f AppTranslocation || true; pkill -x open || true; sleep 2
           pkill -f MTeacher.app/Contents/MacOS || true
           # Sama akibatnya dengan menekan Tetap Buka.
           xattr -dr com.apple.quarantine /Applications/MTeacher.app
@@ -48,4 +48,4 @@ jobs:
         run: |
           cd /tmp/hasil; for f in mac-*.png; do sips -Z 1600 "$f" >/dev/null; done; ls -la
           tar czf /tmp/h.tgz *.png *.mp4 *.pdf 2>/dev/null || true
-          echo "BERKAS-MULAI"; base64 -i /tmp/h.tgz | fold -w 4000; echo; echo "BERKAS-SELESAI"
+          echo "BERKAS-MULAI"; base64 -i /tmp/h.tgz | fold -w 1000; echo; echo "BERKAS-SELESAI"

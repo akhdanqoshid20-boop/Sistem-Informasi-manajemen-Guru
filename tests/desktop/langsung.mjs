@@ -77,6 +77,8 @@ ws.addRow(["NIS", "Nama Lengkap", "Jenis Kelamin", "Tanggal Lahir", "Kelas"]);
 NAMA.forEach((n, i) => ws.addRow([24001 + i, n, i % 2 ? "L" : "P", new Date(Date.UTC(2010, i, 10 + i)), "X-A"]));
 await wb.xlsx.writeFile(path.join(rumah, "siswa.xlsx"));
 await w.goto(`${U}/siswa/impor`);
+// Halaman baru menerima file setelah React terpasang.
+await w.waitForFunction(() => { const e = document.querySelector("input[type=file]"); return e && Object.keys(e).some((k) => k.startsWith("__reactProps")); });
 await w.locator("input[type=file]").setInputFiles(path.join(rumah, "siswa.xlsx"));
 await expect(w.getByRole("button", { name: "Simpan 6 siswa" })).toBeVisible(); await jeda(w);
 await w.getByRole("button", { name: "Simpan 6 siswa" }).click();
