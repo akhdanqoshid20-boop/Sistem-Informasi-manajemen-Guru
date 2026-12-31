@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, "claude/**"]
-    paths: ["lokal/**", "scripts/**", "tests/lokal/**", "app/**", "package-lock.json", ".github/workflows/uji-paket.yml"]
+    paths: ["lokal/**", "scripts/**", "tests/**", "app/**", "package-lock.json", ".github/workflows/uji-paket.yml"]
 permissions: { contents: read }
 concurrency: { group: "uji-paket-${{ github.sha }}" }
 jobs:
@@ -57,3 +57,6 @@ jobs:
         run: npm test
       - if: matrix.uji != 'paket' && matrix.uji != 'unit'
         run: npm run test:e2e -- ${{ matrix.uji }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: "gagal-${{ matrix.os }}-${{ matrix.uji }}", path: test-results, retention-days: 1, if-no-files-found: ignore }

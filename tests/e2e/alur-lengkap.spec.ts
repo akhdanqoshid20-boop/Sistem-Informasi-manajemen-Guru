@@ -101,8 +101,11 @@ test("impor Excel, tambah manual, cari, edit, ekspor, dan hapus siswa", async ()
   ws.addRow([24091, "Salah Kelas", "P", "", "XII-Z"]);
   await wb.xlsx.writeFile(`${TMP}/siswa.xlsx`);
   await admin.goto("/siswa/impor");
-  await admin.locator("input[type=file]").setInputFiles(`${TMP}/siswa.xlsx`);
-  await expect(admin.getByText('Kelas "XII-Z" belum ada')).toBeVisible();
+  // Diulang karena file yang dipilih sebelum halaman selesai disiapkan browser tidak terbaca.
+  await expect(async () => {
+    await admin.locator("input[type=file]").setInputFiles(`${TMP}/siswa.xlsx`);
+    await expect(admin.getByText('Kelas "XII-Z" belum ada')).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 20_000 });
   await shot(admin, "04-impor");
   await admin.getByRole("button", { name: "Simpan 9 siswa" }).click();
   await expect(admin.getByText("9 siswa baru, 0 diperbarui, 0 gagal.")).toBeVisible();
