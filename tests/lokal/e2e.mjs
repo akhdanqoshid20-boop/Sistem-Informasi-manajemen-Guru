@@ -6,7 +6,7 @@ async function uji(perintah) {
   const server = spawn(process.execPath, ["tests/lokal/server-uji.mjs", "aplikasi"], { env, stdio: ["ignore", "pipe", "inherit"] });
   server.stdout.on("data", (d) => { if (!/SIAP/.test(d)) process.stdout.write(d); });
   for (let i = 0; ; i++) { if (await fetch("http://127.0.0.1:3210/login").then((r) => r.ok).catch(() => false)) break; if (i > 60) throw new Error("Server tes tidak menyala."); await new Promise((r) => setTimeout(r, 500)); }
-  const r = spawnSync("npx", perintah, { env, stdio: "inherit" });
+  const r = spawnSync("npx", perintah, { env, stdio: "inherit", shell: process.platform === "win32" });
   server.kill(); await new Promise((b) => server.once("exit", b));
   if (r.status) process.exitCode = 1;
 }

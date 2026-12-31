@@ -40,7 +40,7 @@ export const JUDUL = {
 export const PANDUAN = [
   ["Database MTeacher"],
   ["File ini adalah database aplikasi MTeacher di komputer ini. Setiap perubahan di aplikasi otomatis tersimpan ke sini."],
-  ["MENGEDIT LANGSUNG DI EXCEL: boleh. Simpan (Ctrl+S), lalu tutup Excel. Aplikasi membaca perubahannya dalam beberapa detik. Muat ulang halaman aplikasi untuk melihatnya."],
+  ["MENGEDIT LANGSUNG DI EXCEL: boleh. Simpan (Ctrl+S), lalu tutup Excel. Di Mac: Command+S, lalu Command+Q. Aplikasi membaca perubahannya dalam beberapa detik. Muat ulang halaman aplikasi untuk melihatnya."],
   ["Menambah baris: isi kolom berjudul biru. Kolom ID yang tersembunyi biarkan kosong, nanti diisi otomatis."],
   ["Kolom berjudul abu-abu adalah keterangan. Pada baris BARU, isi dengan teks yang sama persis dengan data induknya (misalnya Kelas: X-A (2026/2027)). Pada baris LAMA, mengubahnya tidak berpengaruh."],
   ["Tanggal ditulis tahun-bulan-tanggal, misalnya 2010-08-17. Bentuk 17/08/2010 juga dibaca."],

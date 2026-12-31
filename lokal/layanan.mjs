@@ -35,7 +35,7 @@ export async function mulaiLayanan({ folderData, folderMigrasi, port, portAplika
   async function tangani(req, dariHp) {
     const url = new URL(req.url, "http://lokal"), jalur = url.pathname, token = (req.headers.authorization ?? "").replace(/^Bearer /i, "");
     const json = (status, isi) => ({ status, body: JSON.stringify(isi) });
-    if (jalur === "/lokal/status") return json(200, { aplikasi: "MTeacher", ...(await akun.status()), hp: pintu?.alamat() ?? null });
+    if (jalur === "/lokal/status") return json(200, { aplikasi: "MTeacher", ...(await akun.status()), mac: process.platform === "darwin", hp: pintu?.alamat() ?? null });
     if (jalur.startsWith("/auth/v1/")) {
       const isi = req.method === "POST" ? JSON.parse((await bacaIsi(req)) || "{}") : {}, apa = jalur.slice(9);
       if (apa === "token" && req.method === "POST") return json(200, url.searchParams.get("grant_type") === "refresh_token" ? await akun.segarkan(isi.refresh_token) : await akun.masuk(isi.email, isi.password));

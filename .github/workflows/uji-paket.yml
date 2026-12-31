@@ -1,0 +1,59 @@
+name: Uji paket Mac dan Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["lokal/**", "scripts/**", "tests/lokal/**", "app/**", "package-lock.json", ".github/workflows/uji-paket.yml"]
+permissions: { contents: read }
+concurrency: { group: "uji-paket-${{ github.sha }}" }
+jobs:
+  buat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run paket
+      - run: |
+          (cd paket-lokal && zip -qr ../windows.zip MTeacher)
+          (cd paket-lokal/macos && zip -qr ../../mac.zip MTeacher)
+      - uses: actions/upload-artifact@v4
+        with: { name: paket, path: "*.zip", retention-days: 1 }
+  coba:
+    needs: buat
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+        uji: [paket, unit, masuk, hp, database, alur]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults: { run: { shell: bash } }
+    env: { UJI_PAKET: "hasil/MTeacher", PW_CHANNEL: chrome }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v5
+        with: { name: paket }
+      - name: Ekstrak seperti pengguna
+        run: |
+          mkdir hasil
+          if [ "$RUNNER_OS" = macOS ]; then ditto -x -k mac.zip hasil; else powershell -Command "Expand-Archive windows.zip hasil"; fi
+      - name: Tanda tangan Node.js
+        if: runner.os == 'macOS' && matrix.uji == 'paket'
+        run: |
+          sw_vers; uname -m; file hasil/MTeacher/sistem/node
+          codesign --verify --strict --verbose=2 hasil/MTeacher/sistem/node
+          codesign -dvv hasil/MTeacher/sistem/node 2>&1 | grep -E "Authority|TeamIdentifier"
+          codesign --verify -R=notarized --check-notarization --verbose=2 hasil/MTeacher/sistem/node || echo "BELUM DINOTARISASI"
+          spctl --assess --type install --context context:primary-signature -vv hasil/MTeacher/sistem/node || true
+      - if: matrix.uji == 'paket'
+        run: node tests/lokal/paket.mjs hasil/MTeacher
+      - if: matrix.uji == 'unit'
+        run: npm test
+      - if: matrix.uji != 'paket' && matrix.uji != 'unit'
+        run: npm run test:e2e -- ${{ matrix.uji }}

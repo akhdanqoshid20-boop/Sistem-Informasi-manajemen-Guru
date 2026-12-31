@@ -10,7 +10,10 @@ const PORT = 3210, PORT_DATA = 3211, PORT_HP = 3443, HP = process.argv.includes(
 const server = path.join(AKAR, "server", "server.js");
 // Di paket, folder data ada di sebelah file yang diklik dua kali.
 const folderData = process.env.MTEACHER_DATA ?? path.join(existsSync(server) ? path.dirname(AKAR) : AKAR, "Data MTeacher");
-const bukaBrowser = () => { if (process.platform === "win32" && !process.env.MTEACHER_TANPA_BROWSER) spawn("cmd", ["/c", "start", "", HP ? `${ALAMAT}/hp` : ALAMAT], { detached: true, stdio: "ignore", windowsHide: true }).unref(); };
+const bukaBrowser = () => {
+  const url = HP ? `${ALAMAT}/hp` : ALAMAT, perintah = { win32: ["cmd", ["/c", "start", "", url]], darwin: ["open", [url]] }[process.platform];
+  if (perintah && !process.env.MTEACHER_TANPA_BROWSER) spawn(...perintah, { detached: true, stdio: "ignore", windowsHide: true }).on("error", () => {}).unref();
+};
 const log = (s) => console.log(`[${new Date().toTimeString().slice(0, 5)}] ${s}`);
 
 const jalan = await fetch(`http://127.0.0.1:${PORT_DATA}/lokal/status`, { signal: AbortSignal.timeout(2000) }).then((r) => r.json()).catch(() => null);

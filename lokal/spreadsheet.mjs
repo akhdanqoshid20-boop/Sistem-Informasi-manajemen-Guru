@@ -1,4 +1,5 @@
 /** Menjaga file Excel dan mesin database selalu sama, dua arah. */
+import { execFile } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -37,6 +38,16 @@ export function pakaiFolderLama(lama, baru, log = console.log) {
   }
   pindahkan(lama, baru);
   log(`Data dari "${path.basename(lama)}" sekarang ada di "${path.basename(baru)}".`);
+}
+
+/**
+ * Windows mengunci file yang dibuka Excel, macOS dan Linux tidak. Tanpa pemeriksaan ini, Excel yang masih memegang
+ * isi lama bisa menimpa perubahan dari aplikasi. Selama Excel berjalan di Mac, file utama tidak disentuh.
+ */
+export async function sedangDibuka(file) {
+  if (process.platform === "win32") return false;
+  if (existsSync(path.join(path.dirname(file), `.~lock.${path.basename(file)}#`))) return true; // LibreOffice
+  return process.platform === "darwin" && new Promise((beres) => execFile("/usr/bin/pgrep", ["-x", "Microsoft Excel"], (e) => beres(!e)));
 }
 
 export class Spreadsheet {
@@ -144,13 +155,15 @@ export class Spreadsheet {
       this.belumDitulis = true;
       this.lama = Date.now() - mulai;
     }
-    if (this.belumDitulis) this.#tulis();
+    if (this.belumDitulis) this.#tulis(await this.dibuka());
   }
 
-  #tulis() {
+  dibuka() { return sedangDibuka(this.file); }
+  #tulis(dibuka) {
     const tmp = path.join(this.folder, ".menyimpan.tmp");
     try {
       if (existsSync(this.file) && this.tertulis && !this.#sama()) return; // baru saja disimpan dari Excel; diproses pada detak berikutnya
+      if (dibuka && existsSync(this.file)) throw Object.assign(new Error("Sedang dibuka"), { code: "EBUSY" });
       writeFileSync(tmp, this.buf, { flush: true });
       this.gantiNama(tmp, this.file);
       this.dasar = this.calon; this.#catat(); this.belumDitulis = false; this.diubah = new Set(this.kotor);
@@ -203,7 +216,7 @@ export class Spreadsheet {
       // Kesalahan basis data tetap dianggap file yang tidak sah, bukan alasan untuk berhenti.
       const salinan = `tidak terpakai ${cap()}.xlsx`;
       writeFileSync(path.join(this.cadangan, salinan), buf);
-      this.log(`Perubahan dari Excel belum dipakai. ${e.message} Salinannya: cadangan\\${salinan}`);
+      this.log(`Perubahan dari Excel belum dipakai. ${e.message} Salinannya: ${path.join("cadangan", salinan)}`);
       await this.db.query(`insert into public.notifications (user_id, title, body) select id, 'Perubahan di Excel belum dipakai', $1 from public.profiles where role = 'administrator' and status = 'aktif'`, [`${e.message} Salinan file Anda ada di folder cadangan: ${salinan}`]);
     }
     this.tertulis = stat;

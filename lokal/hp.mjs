@@ -41,7 +41,7 @@ export function sertifikat(folder) {
 }
 
 // ---------------------------------------------------------------- Alamat
-const MAYA = /vethernet|virtualbox|vmware|wsl|docker|hyper-v|tailscale|zerotier|vpn|bluetooth/i;
+const MAYA = /vethernet|virtualbox|vmware|wsl|docker|hyper-v|tailscale|zerotier|vpn|bluetooth|^(utun|bridge|vmenet|feth)\d/i;
 /** Alamat laptop di jaringan. Dibaca setiap kali karena bisa berganti saat pindah Wi-Fi. */
 export function alamatJaringan() {
   const semua = Object.entries(networkInterfaces()).flatMap(([nama, a]) => (a ?? []).filter((x) => x.family === "IPv4" && !x.internal && !x.address.startsWith("169.254.")).map((x) => ({ nama, ip: x.address })));

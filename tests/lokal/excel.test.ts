@@ -1,10 +1,11 @@
-import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import ExcelJS from "exceljs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { mulaiLayanan } from "../../lokal/layanan.mjs";
-import { pakaiFolderLama } from "../../lokal/spreadsheet.mjs";
+import { pakaiFolderLama, sedangDibuka } from "../../lokal/spreadsheet.mjs";
 import { bacaXlsx, padatkan, xmlSheet } from "../../lokal/xlsx.mjs";
 
 const folderData = mkdtempSync(path.join(tmpdir(), "mteacher-uji-"));
@@ -85,6 +86,25 @@ describe("file Excel sebagai database", () => {
     l.excel.gantiNama = asli;
     await tunggu(async () => !existsSync(SEMENTARA) && (await isiFile("Mata Pelajaran")).includes("Matematika"));
     expect(await isiFile("Siswa")).toContain("Citra Lestari");
+  });
+
+  // macOS dan Linux tidak mengunci file, jadi aplikasi harus tahu sendiri bahwa filenya sedang dibuka.
+  it.skipIf(process.platform === "win32")("file yang sedang dibuka LibreOffice tidak ditimpa", async () => {
+    const kunci = path.join(folderData, ".~lock.Database MTeacher.xlsx#"), sebelum = readFileSync(FILE);
+    writeFileSync(kunci, "");
+    await l.db.exec("insert into subjects (code, name) values ('BIN', 'Bahasa Indonesia')");
+    await tunggu(() => existsSync(SEMENTARA));
+    expect(readFileSync(FILE).equals(sebelum)).toBe(true);
+    rmSync(kunci);
+    await tunggu(async () => !existsSync(SEMENTARA) && (await isiFile("Mata Pelajaran")).includes("Bahasa Indonesia"));
+  });
+
+  it.runIf(process.platform === "darwin")("Excel yang berjalan di Mac dikenali", async () => {
+    const tiruan = path.join(mkdtempSync(path.join(tmpdir(), "excel-")), "Microsoft Excel");
+    copyFileSync(process.execPath, tiruan); chmodSync(tiruan, 0o755);
+    expect(await sedangDibuka(FILE)).toBe(false);
+    const p = spawn(tiruan, ["-e", "setTimeout(() => {}, 20000)"]);
+    try { for (let i = 0; i < 50 && !(await sedangDibuka(FILE)); i++) await new Promise((r) => setTimeout(r, 100)); expect(await sedangDibuka(FILE)).toBe(true); } finally { p.kill(); }
   });
 
   it("sheet yang sama berubah di dua tempat: data aplikasi dipakai, versi Excel disalin", async () => {

@@ -17,7 +17,7 @@ const STEPS = [
 
 export default async function PhonePage() {
   await requireProfile();
-  const status = (await (await fetch(`${supabaseEnv().url}/lokal/status`, { cache: "no-store" })).json()) as { hp: string[] | null };
+  const status = (await (await fetch(`${supabaseEnv().url}/lokal/status`, { cache: "no-store" })).json()) as { hp: string[] | null; mac: boolean };
   const [address, ...others] = status.hp ?? [];
   const svg = address && await toString(address, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
   return (
@@ -26,7 +26,7 @@ export default async function PhonePage() {
       <Card className="max-w-4xl p-5 sm:p-6">
         {!address || !svg ? (
           <EmptyState icon={Smartphone} title={status.hp ? "Laptop belum tersambung ke Wi-Fi" : "Sambungan HP belum dinyalakan"}>
-            {status.hp ? "Sambungkan laptop ke Wi-Fi, lalu muat ulang halaman ini." : "Tutup jendela MTeacher di laptop, lalu klik dua kali \"Jalankan MTeacher + HP.bat\"."}
+            {status.hp ? "Sambungkan laptop ke Wi-Fi, lalu muat ulang halaman ini." : "Tutup jendela MTeacher di laptop, lalu klik dua kali \"Jalankan MTeacher + HP".concat(status.mac ? ".command" : ".bat", "\".")}
           </EmptyState>
         ) : (
           <div className="grid gap-8 md:grid-cols-[1fr_15rem]">
@@ -46,7 +46,7 @@ export default async function PhonePage() {
           </div>
         )}
       </Card>
-      {address && <p className="mt-4 max-w-4xl text-sm text-muted-foreground">Tetap tidak terbuka? Saat Windows bertanya soal firewall, pilih Izinkan untuk jaringan pribadi. Sebagian Wi-Fi sekolah memblokir sambungan antarperangkat. Kalau begitu, nyalakan hotspot di HP lalu sambungkan laptop ke hotspot itu.</p>}
+      {address && <p className="mt-4 max-w-4xl text-sm text-muted-foreground">Tetap tidak terbuka? {status.mac ? "Saat macOS bertanya apakah node boleh menerima sambungan masuk, pilih Izinkan." : "Saat Windows bertanya soal firewall, pilih Izinkan untuk jaringan pribadi."} Sebagian Wi-Fi sekolah memblokir sambungan antarperangkat. Kalau begitu, nyalakan hotspot di HP lalu sambungkan laptop ke hotspot itu.</p>}
     </>
   );
 }

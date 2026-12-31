@@ -16,7 +16,7 @@ createServer(async (req, res) => {
   } catch (e) { res.writeHead(400).end(e.message); }
 }).listen(3299, "127.0.0.1");
 if (process.argv[2] === "aplikasi") {
-  const server = path.resolve("paket-lokal/MTeacher/sistem/server/server.js");
+  const server = path.resolve(process.env.UJI_PAKET ?? "paket-lokal/MTeacher", "sistem/server/server.js");
   Object.assign(process.env, { NODE_ENV: "production", HOSTNAME: "127.0.0.1", PORT: "3210" });
   process.chdir(path.dirname(server));
   createRequire(server)(server);
