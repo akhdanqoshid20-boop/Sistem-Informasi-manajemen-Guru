@@ -94,6 +94,7 @@ jobs:
           codesign -dv /Applications/MTeacher.app 2>&1 | grep -E "Signature|Identifier"
           file /Applications/MTeacher.app/Contents/MacOS/MTeacher
           plutil -p /Applications/MTeacher.app/Contents/Info.plist | grep -E "Camera|MinimumSystem|ShortVersion"
+          plutil -extract NSHumanReadableCopyright raw /Applications/MTeacher.app/Contents/Info.plist | grep Akhdanqoshid
           node tests/desktop/aplikasi.mjs /Applications/MTeacher.app/Contents/MacOS/MTeacher
       - name: Pasang dan coba di Windows
         if: runner.os == 'Windows'
@@ -101,6 +102,9 @@ jobs:
           powershell -Command "Start-Process -Wait paket-lokal/aplikasi/MTeacher-Windows.exe -ArgumentList '/S'"
           EXE=$(find "$(cygpath "$LOCALAPPDATA")/Programs" -name MTeacher.exe | head -1); echo "$EXE"
           ls "$(cygpath "$USERPROFILE")/Desktop" | grep MTeacher
+          for f in "$EXE" paket-lokal/aplikasi/MTeacher-Windows.exe; do
+            powershell -Command "(Get-Item '$(cygpath -w "$f")').VersionInfo | Select-Object CompanyName,LegalCopyright,ProductVersion | Format-List" | tee /dev/stderr | grep "CompanyName.*Akhdanqoshid"
+          done
           node tests/desktop/aplikasi.mjs "$(cygpath -w "$EXE")"
       - uses: actions/upload-artifact@v4
         with: { name: "aplikasi-${{ runner.os }}", path: "paket-lokal/aplikasi/MTeacher-*.*", retention-days: 7, if-no-files-found: error }
@@ -109,15 +113,23 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions: { contents: write }
+    permissions: { contents: write, id-token: write, attestations: write }
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with: { pattern: "aplikasi-*", merge-multiple: true, path: berkas }
       # Rilis baru dibuat hanya kalau nomor versi di desktop/package.json dinaikkan.
-      - run: |
+      - id: versi
+        run: |
           V="v$(node -p 'require("./desktop/package.json").version')"
-          if gh release view "$V" >/dev/null 2>&1; then echo "$V sudah dirilis."; exit 0; fi
+          if gh release view "$V" >/dev/null 2>&1; then echo "$V sudah dirilis."; else echo "v=$V" >> "$GITHUB_OUTPUT"; fi
+      # Bukti digital bahwa berkasnya dibangun dari repo ini.
+      - if: steps.versi.outputs.v
+        uses: actions/attest-build-provenance@v4
+        with: { subject-path: "berkas/MTeacher-*" }
+      - if: steps.versi.outputs.v
+        env: { V: "${{ steps.versi.outputs.v }}" }
+        run: |
           cd berkas && sha256sum MTeacher-Windows.exe MTeacher-Mac.dmg > SHA256SUMS.txt && cat SHA256SUMS.txt
           gh release create "$V" MTeacher-Windows.exe MTeacher-Mac.dmg SHA256SUMS.txt --target "$GITHUB_SHA" --title "MTeacher ${V#v}" --notes-file ../desktop/CATATAN-RILIS.md

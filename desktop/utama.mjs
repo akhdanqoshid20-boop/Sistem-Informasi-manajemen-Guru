@@ -125,6 +125,7 @@ else {
       jawab(!MAC || UJI || await systemPreferences.askForMediaAccess("camera"));
     });
     mkdirSync(induk, { recursive: true });
+    app.setAboutPanelOptions({ applicationName: "MTeacher", applicationVersion: app.getVersion(), version: "", copyright: "Dibuat oleh Akhdanqoshid\n© 2026 Akhdanqoshid" });
     pasangMenu();
     buatJendela();
     sibuk = true;

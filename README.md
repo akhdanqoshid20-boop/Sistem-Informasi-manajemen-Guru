@@ -71,4 +71,6 @@ scripts/        pembuat paket Windows dan Mac
 tests/          unit, lokal (Excel), integration, e2e
 ```
 
+Dibuat oleh **Akhdanqoshid**. © 2026 Akhdanqoshid.
+
 Dibuat dengan Next.js, TypeScript, Tailwind CSS, Recharts, html5-qrcode, jsQR, dan PGlite (PostgreSQL di memori).

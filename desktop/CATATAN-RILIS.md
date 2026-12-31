@@ -3,6 +3,8 @@ MTeacher membantu guru mencatat absensi dengan kartu QR, mengolah nilai, dan mem
 ## Yang baru di 1.0.1
 
 - Teks halaman login diperbarui.
+- Akhdanqoshid tercantum sebagai pembuat di aplikasi, installer, dan halaman login.
+- Berkas unduhan punya bukti asal digital dari GitHub.
 - Di Mac, ikon hitam "exec" tidak lagi muncul di Dock, dan petunjuk pencarian menampilkan ⌘ K.
 
 Sudah memakai 1.0.0? Tutup MTeacher, lalu pasang versi ini seperti biasa. Data Anda tidak berubah.
@@ -27,6 +29,14 @@ Peringatan itu muncul karena aplikasinya belum bertanda tangan penerbit berbayar
 - **Sudah punya data dari versi ZIP?** Tutup dulu versi itu, lalu buka menu **MTeacher > Pakai data dari versi lama** dan pilih foldernya. Folder aslinya tidak diubah.
 - **Memakai kamera HP?** Buka menu akun, pilih **Buka di HP**, lalu **Izinkan akses dari HP**. HP dan laptop harus di Wi-Fi yang sama.
 - **Mencari file Excel-nya?** Buka menu **MTeacher > Buka folder data**.
+
+## Pembuat dan keaslian
+
+MTeacher dibuat oleh **Akhdanqoshid**. GitHub mencatat bukti digital bahwa berkas di halaman ini dibangun dari repo ini. Untuk memeriksanya dengan GitHub CLI:
+
+```
+gh attestation verify MTeacher-Windows.exe --repo akhdanqoshid20-boop/Sistem-Informasi-manajemen-Guru
+```
 
 ## Yang perlu diketahui
 

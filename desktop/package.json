@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "private": true,
   "description": "Absensi QR dan pengolahan nilai untuk guru",
-  "author": "MTeacher",
+  "author": "Akhdanqoshid",
   "type": "module",
   "main": "utama.mjs",
   "scripts": {
@@ -17,7 +17,7 @@
   },
   "build": {
     "appId": "id.mteacher.app",
-    "copyright": "MTeacher",
+    "copyright": "© 2026 Akhdanqoshid",
     "directories": {
       "output": "../paket-lokal/aplikasi",
       "buildResources": "aset"
