@@ -71,4 +71,4 @@ scripts/        pembuat paket Windows dan Mac
 tests/          unit, lokal (Excel), integration, e2e
 ```
 
-Dibuat dengan Next.js, TypeScript, Tailwind CSS, Recharts, html5-qrcode, dan PGlite (PostgreSQL di memori).
+Dibuat dengan Next.js, TypeScript, Tailwind CSS, Recharts, html5-qrcode, jsQR, dan PGlite (PostgreSQL di memori).

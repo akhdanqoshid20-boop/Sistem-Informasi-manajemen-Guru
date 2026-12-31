@@ -155,6 +155,9 @@ test("QR massal per kelas tanpa data pribadi", async () => {
 });
 
 test("absensi lewat kamera: berhasil, kelas lain ditolak, tampil langsung di perangkat lain", async () => {
+  // Pola QR yang tidak terbaca pembaca bawaan html5-qrcode saat kartunya diam.
+  const sulit = { "24001": "92b706c3878fdf26a53321c619f7a8d691e8184f", "24002": "d3f66935eaf5a0c6306aa234ba0e2bd5f84d21ff" };
+  for (const [nis, t] of Object.entries(sulit)) sql(`update student_qr_tokens set token='${t}' where revoked_at is null and student_id=(select id from students where nis='${nis}')`);
   const token = (nis: string) => `SG1:${sql(`select token from student_qr_tokens t join students s on s.id=t.student_id where nis='${nis}' and revoked_at is null`)}`;
   qrVideo(`${TMP}/kamera.y4m`, [token("24001"), token("24002"), token("24090"), "https://contoh.com"]);
   const browser = await chromium.launch({
