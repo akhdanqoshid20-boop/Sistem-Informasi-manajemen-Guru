@@ -1,6 +1,6 @@
 # Cara kerja dan batasnya
 
-MTeacher jalan di satu komputer Windows tanpa internet. Datanya disimpan otomatis di `Data MTeacher/Database MTeacher.xlsx`.
+MTeacher jalan di satu komputer Windows atau Mac chip Apple tanpa internet. Datanya disimpan otomatis di `Data MTeacher/Database MTeacher.xlsx`.
 
 ## Cara memakai
 
@@ -11,6 +11,7 @@ Ekstrak ZIP-nya, lalu klik dua kali `Jalankan MTeacher.bat`. Node.js sudah ada d
 - `lokal/layanan.mjs` menyediakan data, login, dan siaran langsung untuk halaman aplikasi. Bentuknya mengikuti Supabase karena halamannya memakai pustaka `supabase-js`, tetapi tidak ada yang dikirim ke internet.
 - File di `lokal/database` dijalankan di PostgreSQL dalam memori ([PGlite](https://pglite.dev)). Isinya dimuat dari Excel saat mulai, dan ditulis balik sekitar satu detik setelah ada perubahan.
 - Kalau Excel sedang membuka file itu, perubahan diamankan di file `(menunggu Excel ditutup)`, lalu digabung setelah Excel ditutup.
+- macOS tidak mengunci file yang dibuka. Jadi di Mac, file utama tidak disentuh selama Excel masih berjalan, sampai pengguna keluar dari Excel dengan Command+Q.
 - Suntingan dari Excel dibaca otomatis. Isian yang tidak sah ditolak seluruhnya, admin diberi notifikasi, dan salinannya masuk folder `cadangan`.
 - Kalau sheet yang sama berubah di aplikasi dan di Excel sekaligus, data aplikasi yang dipakai.
 

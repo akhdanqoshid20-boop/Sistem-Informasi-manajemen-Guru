@@ -20,9 +20,14 @@ Semua tes memakai folder sementara, jadi data sekolah tidak tersentuh. Kalau Pla
 
 ## Yang perlu dicoba di laptop aslinya
 
+- [ ] Di Mac: izinkan `Jalankan MTeacher.command` di Privasi & Keamanan, lalu coba simpan data saat Excel terbuka.
 - [ ] Klik dua kali `Jalankan MTeacher.bat`, lalu buat akun admin.
 - [ ] Tambah 3 siswa percobaan, tutup aplikasi, buka lagi, dan pastikan datanya masih ada.
 - [ ] Buka file datanya di Microsoft Excel, ubah satu nama siswa, simpan, tutup, lalu muat ulang halaman aplikasi.
 - [ ] Cetak satu kartu QR dan pindai dengan webcam.
 - [ ] Jalankan `Jalankan MTeacher + HP.bat`, buka di Chrome HP, lalu pindai kartunya.
 - [ ] Isi nilai, unduh PDF dan Excel, lalu cocokkan satu nilai akhir dengan hitungan tangan.
+
+## Di GitHub
+
+`uji-paket.yml` membuat paketnya, lalu menjalankannya di mesin macOS (chip Apple) dan Windows sungguhan. Peringatan keamanan saat klik dua kali, Microsoft Excel, dan HP asli tetap perlu dicoba manual.

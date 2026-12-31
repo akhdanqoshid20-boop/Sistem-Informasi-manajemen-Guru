@@ -1,6 +1,6 @@
 # MTeacher
 
-Sistem Informasi Manajemen Guru: absensi siswa dengan kartu QR, data siswa dan kelas, pengolahan nilai, rekap, dan laporan. Jalan di laptop Windows tanpa internet, dan datanya tersimpan otomatis di file Excel.
+Sistem Informasi Manajemen Guru: absensi siswa dengan kartu QR, data siswa dan kelas, pengolahan nilai, rekap, dan laporan. Jalan di Windows dan Mac chip Apple (M1 ke atas) tanpa internet, dan datanya tersimpan otomatis di file Excel.
 
 ## Menjalankan
 
@@ -10,7 +10,9 @@ Pakai paket ZIP (`mteacher-komputer.zip`). Node.js sudah ada di dalamnya, jadi t
 2. Klik dua kali **Jalankan MTeacher.bat**. Browser terbuka sendiri.
 3. Buat akun pertama. Akun ini menjadi administrator.
 
-Untuk memakai HP juga, jalankan **Jalankan MTeacher + HP.bat** dan ikuti halaman "Buka di HP".
+**Di Mac** (`mteacher-mac.zip`): klik dua kali ZIP-nya, lalu jalankan **Jalankan MTeacher.command**. Saat pertama kali dibuka, macOS meminta persetujuan di Privasi & Keamanan. Langkahnya ada di [panduan Mac](lokal/BACA-DULU-MAC.txt).
+
+Untuk memakai HP juga, jalankan **Jalankan MTeacher + HP** (.bat di Windows, .command di Mac) dan ikuti halaman "Buka di HP".
 
 Datanya ada di `Data MTeacher/Database MTeacher.xlsx`. File itu berisi data pribadi siswa, jadi jangan diunggah ke GitHub.
 
@@ -18,7 +20,7 @@ ZIP tidak disimpan di repo ini karena ukurannya besar. Untuk membuatnya sendiri,
 
 ```bash
 npm install
-npm run paket     # hasilnya di paket-lokal/MTeacher
+npm run paket     # hasilnya di paket-lokal/MTeacher (Windows) dan paket-lokal/macos/MTeacher (Mac)
 ```
 
 ## Yang bisa dilakukan
@@ -37,7 +39,7 @@ npm run paket     # hasilnya di paket-lokal/MTeacher
 
 | Panduan | Isinya |
 | --- | --- |
-| [Baca dulu](lokal/BACA-DULU.txt) | Menjalankan, letak data, cadangan, dan pindah komputer |
+| Baca dulu: [Windows](lokal/BACA-DULU.txt), [Mac](lokal/BACA-DULU-MAC.txt) | Menjalankan, letak data, cadangan, dan pindah komputer |
 | [Mulai memakai](docs/pemakaian.md) | Urutan mengisi data sampai absensi dan nilai berjalan |
 | [Cara kerja dan batasnya](docs/cara-kerja.md) | Hubungan aplikasi dengan file Excel |
 | [Keamanan](docs/keamanan.md) | Cara akses dibatasi, dan apa yang tidak dijamin QR |
@@ -56,7 +58,7 @@ lib/            sesi, klien data, pesan error
 utils/          perhitungan nilai, kehadiran, impor, ekspor
 types/          tipe database
 lokal/          layanan data, login, sinkronisasi Excel, dan skema SQL
-scripts/        pembuat paket Windows
+scripts/        pembuat paket Windows dan Mac
 tests/          unit, lokal (Excel), integration, e2e
 ```
 
