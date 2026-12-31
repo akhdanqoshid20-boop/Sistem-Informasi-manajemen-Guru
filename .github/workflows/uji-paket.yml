@@ -103,7 +103,7 @@ jobs:
           EXE=$(find "$(cygpath "$LOCALAPPDATA")/Programs" -name MTeacher.exe | head -1); echo "$EXE"
           ls "$(cygpath "$USERPROFILE")/Desktop" | grep MTeacher
           for f in "$EXE" paket-lokal/aplikasi/MTeacher-Windows.exe; do
-            powershell -Command "(Get-Item '$(cygpath -w "$f")').VersionInfo | Select-Object CompanyName,LegalCopyright,ProductVersion | Format-List" | tee /dev/stderr | grep "CompanyName.*Akhdanqoshid"
+            powershell -Command "(Get-Item '$(cygpath -w "$f")').VersionInfo | Select-Object CompanyName,LegalCopyright,ProductVersion | Format-List" | grep "CompanyName.*Akhdanqoshid"
           done
           node tests/desktop/aplikasi.mjs "$(cygpath -w "$EXE")"
       - uses: actions/upload-artifact@v4
