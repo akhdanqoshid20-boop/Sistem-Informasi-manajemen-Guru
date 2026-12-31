@@ -11,13 +11,16 @@ const sistem = app.isPackaged ? path.join(process.resourcesPath, "sistem") : pat
 const induk = process.env.MTEACHER_RUMAH ?? path.join(app.getPath("home"), "MTeacher"), folderData = path.join(induk, "Data MTeacher");
 const UJI = !!process.env.MTEACHER_RUMAH;
 if (UJI) app.setPath("userData", `${induk}-profil`);
+// Program pembantu bawaan Electron tidak punya ikon Dock. Tanpa ini, layanan muncul di Dock sebagai "exec".
+const pembantu = path.join(path.dirname(process.execPath), "../Frameworks", `${path.basename(process.execPath)} Helper.app`, "Contents/MacOS", `${path.basename(process.execPath)} Helper`);
+const node = MAC && existsSync(pembantu) ? pembantu : process.execPath;
 let jendela, layanan, hp = false, keluar = false, sibuk = false;
 
 // ---------------------------------------------------------------- Layanan
 function mulaiLayanan() {
   return new Promise((beres, gagal) => {
     let catatan = "", siap = false;
-    const p = spawn(process.execPath, [path.join(sistem, "lokal", "mulai.mjs"), ...(hp ? ["--hp"] : [])], {
+    const p = spawn(node, [path.join(sistem, "lokal", "mulai.mjs"), ...(hp ? ["--hp"] : [])], {
       env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", MTEACHER_APLIKASI: "1", MTEACHER_DATA: folderData }, stdio: ["ignore", "pipe", "pipe", "ipc"], windowsHide: true,
     });
     for (const s of [p.stdout, p.stderr]) s.on("data", (d) => { catatan = (catatan + d).slice(-4000); if (UJI) process.stdout.write(d); });

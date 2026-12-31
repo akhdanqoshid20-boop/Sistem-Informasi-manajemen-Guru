@@ -1,5 +1,12 @@
 MTeacher membantu guru mencatat absensi dengan kartu QR, mengolah nilai, dan membuat laporan. Aplikasi ini jalan tanpa internet, dan datanya tersimpan otomatis di file Excel di komputer Anda.
 
+## Yang baru di 1.0.1
+
+- Teks halaman login diperbarui.
+- Di Mac, ikon hitam "exec" tidak lagi muncul di Dock, dan petunjuk pencarian menampilkan ⌘ K.
+
+Sudah memakai 1.0.0? Tutup MTeacher, lalu pasang versi ini seperti biasa. Data Anda tidak berubah.
+
 ## Windows 10 atau 11 (64-bit)
 
 1. Unduh **MTeacher-Windows.exe**, lalu klik dua kali.

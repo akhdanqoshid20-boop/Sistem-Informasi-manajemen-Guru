@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },
   experimental: { serverActions: { bodySizeLimit: "2mb" } },
+  // MTeacher hanya jalan di komputer pengguna. Salinan di Vercel tidak punya layanan data, jadi pengunjungnya diantar ke halaman unduhan.
+  async redirects() {
+    if (!process.env.VERCEL) return [];
+    return [{ source: "/:path*", destination: "https://github.com/akhdanqoshid20-boop/Sistem-Informasi-manajemen-Guru/releases/latest", permanent: false }];
+  },
   async headers() {
     return [
       {

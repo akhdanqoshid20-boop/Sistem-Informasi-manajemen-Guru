@@ -1,7 +1,7 @@
 {
   "name": "mteacher-desktop",
   "productName": "MTeacher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Absensi QR dan pengolahan nilai untuk guru",
   "author": "MTeacher",

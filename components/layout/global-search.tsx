@@ -2,7 +2,7 @@
 
 import { BookOpen, GraduationCap, Search, Shapes } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/form";
@@ -14,7 +14,10 @@ const KIND = {
   mapel: { icon: BookOpen, href: (h: SearchHit) => `/mata-pelajaran?q=${encodeURIComponent(h.title)}` },
 };
 
+const diam = () => () => {};
+
 export function GlobalSearch() {
+  const mac = useSyncExternalStore(diam, () => /Mac/.test(navigator.platform), () => false);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [state, setState] = useState<{ q: string; hits: SearchHit[]; error?: string }>({ q: "", hits: [] });
@@ -41,7 +44,7 @@ export function GlobalSearch() {
   return (
     <>
       <Button variant="outline" className="hidden w-56 justify-start font-normal text-muted-foreground md:flex" onClick={() => setOpen(true)}>
-        <Search /> Cari <kbd className="ml-auto rounded bg-muted px-1.5 text-xs">Ctrl K</kbd>
+        <Search /> Cari <kbd className="ml-auto rounded bg-muted px-1.5 text-xs">{mac ? "⌘ K" : "Ctrl K"}</kbd>
       </Button>
       <Button variant="ghost" size="icon" className="md:hidden" aria-label="Cari" onClick={() => setOpen(true)}><Search /></Button>
       <Dialog open={open} onOpenChange={setOpen} title="Cari siswa, kelas, atau mata pelajaran">
