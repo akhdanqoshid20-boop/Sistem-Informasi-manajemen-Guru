@@ -35,6 +35,14 @@
           "!node.exe",
           "!LISENSI-NODE.txt"
         ]
+      },
+      {
+        "from": "../paket-lokal/MTeacher/sistem/node_modules",
+        "to": "sistem/node_modules"
+      },
+      {
+        "from": "../paket-lokal/MTeacher/sistem/server/node_modules",
+        "to": "sistem/server/node_modules"
       }
     ],
     "win": {

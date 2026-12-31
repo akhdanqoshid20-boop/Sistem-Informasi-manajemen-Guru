@@ -80,7 +80,9 @@ jobs:
         working-directory: desktop
       - uses: actions/download-artifact@v5
         with: { name: paket }
-      - run: mkdir -p paket-lokal && unzip -q windows.zip -d paket-lokal
+      - run: |
+          mkdir -p paket-lokal
+          if [ "$RUNNER_OS" = macOS ]; then ditto -x -k windows.zip paket-lokal; else powershell -Command "Expand-Archive windows.zip paket-lokal"; fi
       - run: npm run buat
         working-directory: desktop
       - name: Pasang dan coba di Mac
