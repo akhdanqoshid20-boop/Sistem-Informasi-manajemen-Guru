@@ -6,7 +6,7 @@ MTeacher membantu guru mencatat absensi dengan kartu QR, mengolah nilai, dan mem
 2. Kalau muncul "Windows protected your PC", klik **More info**, lalu **Run anyway**.
 3. MTeacher terpasang dan terbuka sendiri. Berikutnya, buka dari ikon di Desktop.
 
-## Mac chip Apple (M1 ke atas)
+## Mac chip Apple (M1 ke atas, macOS 13 atau lebih baru)
 
 1. Unduh dan buka **MTeacher-Mac.dmg**, lalu seret **MTeacher** ke folder **Applications**.
 2. Buka MTeacher dari Applications. macOS akan menolak saat pertama kali. Klik **Selesai (Done)**, jangan dipindahkan ke Tong Sampah.
