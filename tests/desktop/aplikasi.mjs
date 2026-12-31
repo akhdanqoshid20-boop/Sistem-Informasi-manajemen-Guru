@@ -1,5 +1,6 @@
 /** Mencoba aplikasi yang sudah terpasang: node tests/desktop/aplikasi.mjs <berkas program> */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -21,6 +22,10 @@ let { app, w } = await buka(/\/login/);
 await w.getByLabel("Nama lengkap").fill("Bu Uji"); await isi(w);
 await w.getByRole("button", { name: "Buat akun" }).click();
 await w.waitForURL(/\/dashboard/);
+if (process.platform === "darwin") {
+  const diDock = execFileSync("lsappinfo", ["list"], { encoding: "utf8" }).split(/^\s*\d+\) /m).filter((x) => x.includes("MTeacher.app") && x.includes('type="Foreground"'));
+  assert.equal(diDock.length, 1, `Ikon di Dock harus satu:\n${diDock.join("\n")}`);
+}
 assert.equal(await w.evaluate(() => typeof process + typeof require), "undefinedundefined");
 const izin = (minta) => w.evaluate((m) => navigator.mediaDevices.getUserMedia(m).then((s) => { s.getTracks().forEach((t) => t.stop()); return "boleh"; }, (e) => e.name), minta);
 assert.equal(await izin({ video: true }), "boleh");

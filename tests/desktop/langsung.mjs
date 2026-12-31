@@ -1,5 +1,6 @@
 /** Memakai aplikasi terpasang seperti guru sungguhan, pelan-pelan supaya bisa direkam: node tests/desktop/langsung.mjs <program> <folder hasil> */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -37,6 +38,11 @@ await w.getByLabel("Email").pressSequentially("guru@contoh.test", { delay: 40 })
 await w.getByLabel("Kata sandi").pressSequentially("RahasiaUji123", { delay: 40 });
 await w.getByRole("button", { name: "Buat akun" }).click();
 await w.waitForURL(/\/dashboard/); await jeda(w);
+if (process.platform === "darwin") {
+  const diDock = execFileSync("lsappinfo", ["list"], { encoding: "utf8" }).split(/^\s*\d+\) /m).filter((x) => x.includes("MTeacher.app") && x.includes('type="Foreground"'));
+  assert.equal(diDock.length, 1, `Ikon di Dock harus satu:\n${diDock.join("\n")}`);
+}
+
 catat("Akun pertama dibuat, masuk sebagai administrator");
 
 await w.goto(`${U}/pengaturan/sekolah`);
