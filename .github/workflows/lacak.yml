@@ -1,0 +1,16 @@
+name: Lacak sementara
+on: { push: { branches: ["claude/**"], paths: [".github/workflows/lacak.yml", "tests/lacak.mjs"] } }
+permissions: { contents: read, actions: read }
+jobs:
+  lacak:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults: { run: { shell: bash } }
+    env: { UJI_PAKET: "hasil/MTeacher", PW_CHANNEL: chrome, GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: gh run download 52909880249 -n paket && mkdir hasil && powershell -Command "Expand-Archive windows.zip hasil"
+      - run: node tests/lacak.mjs
