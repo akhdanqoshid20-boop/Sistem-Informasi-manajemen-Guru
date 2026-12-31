@@ -14,6 +14,7 @@ jobs:
       - run: npm ci
       - run: which ffmpeg || brew install --quiet ffmpeg
       - name: Unduh dan pasang dari halaman rilis
+        timeout-minutes: 3
         run: |
           sw_vers; sysctl -n machdep.cpu.brand_string; spctl --status || true
           mkdir -p /tmp/hasil /tmp/layar; cd /tmp
@@ -24,12 +25,13 @@ jobs:
           hdiutil attach MTeacher-Mac.dmg; sleep 3; open /Volumes/MTeacher* || true; sleep 4; screencapture -x /tmp/hasil/mac-1-dmg.png
           cp -R /Volumes/MTeacher*/MTeacher.app /Applications/
           xattr /Applications/MTeacher.app; spctl -a -vv /Applications/MTeacher.app 2>&1 || true
-          open /Applications/MTeacher.app || true; sleep 12; screencapture -x /tmp/hasil/mac-2-buka-pertama.png
+          (open /Applications/MTeacher.app &) ; sleep 12; screencapture -x /tmp/hasil/mac-2-buka-pertama.png
           pgrep -fl MTeacher.app/Contents/MacOS || echo "MTeacher belum berjalan"
-          open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security"; sleep 6; screencapture -x /tmp/hasil/mac-3-privasi.png
+          open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security" & sleep 8; screencapture -x /tmp/hasil/mac-3-privasi.png
       - name: Pakai aplikasinya sambil direkam
+        timeout-minutes: 6
         run: |
-          osascript -e 'quit app "System Settings"' || true
+          pkill -x 'System Settings' || true; pkill CoreServicesUIAgent || true
           pkill -f MTeacher.app/Contents/MacOS || true
           # Sama akibatnya dengan menekan Tetap Buka.
           xattr -dr com.apple.quarantine /Applications/MTeacher.app
@@ -39,8 +41,8 @@ jobs:
           touch /tmp/henti; B=$(date +%s); wait; N=$(ls /tmp/layar | wc -l); echo "$N gambar dalam $((B-A)) detik"
           ffmpeg -loglevel error -y -framerate "$(echo "scale=3; $N/($B-$A)" | bc)" -i /tmp/layar/%05d.jpg -vf "scale=1280:-2" -r 15 -c:v libx264 -crf 28 -pix_fmt yuv420p -movflags +faststart /tmp/hasil/rekaman.mp4
           # Dibuka biasa lewat Finder, tanpa alat uji.
-          open /Applications/MTeacher.app; sleep 12; screencapture -x /tmp/hasil/mac-4-buka-biasa.png; pgrep -fl MTeacher.app/Contents/MacOS | head -2; ls -R ~/MTeacher | head
-          osascript -e 'quit app "MTeacher"'; sleep 5; pgrep -fl MTeacher.app/Contents/MacOS || echo "Tertutup bersih"
+          (open /Applications/MTeacher.app &) ; sleep 12; screencapture -x /tmp/hasil/mac-4-buka-biasa.png; pgrep -fl MTeacher.app/Contents/MacOS | head -2; ls -R ~/MTeacher | head
+          pkill -TERM -f MTeacher.app/Contents/MacOS/MTeacher || true; sleep 6; pgrep -fl MTeacher.app/Contents/MacOS || echo "Tertutup bersih"
           exit $K
       - if: always()
         run: |
