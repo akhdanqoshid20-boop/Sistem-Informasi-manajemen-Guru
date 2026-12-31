@@ -1,0 +1,49 @@
+name: Coba langsung di Mac
+on:
+  workflow_dispatch:
+  push: { branches: ["claude/**"], paths: [".github/workflows/langsung-mac.yml", "tests/desktop/langsung.mjs"] }
+permissions: { contents: read }
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: which ffmpeg || brew install --quiet ffmpeg
+      - name: Unduh dan pasang dari halaman rilis
+        run: |
+          sw_vers; sysctl -n machdep.cpu.brand_string; spctl --status || true
+          mkdir -p /tmp/hasil /tmp/layar; cd /tmp
+          curl -fsSLO https://github.com/${{ github.repository }}/releases/latest/download/MTeacher-Mac.dmg
+          shasum -a 256 MTeacher-Mac.dmg
+          # Tanda yang diberikan browser pada berkas unduhan, supaya macOS memeriksanya seperti di Mac pengguna.
+          xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;$(uuidgen)" MTeacher-Mac.dmg
+          hdiutil attach MTeacher-Mac.dmg; sleep 3; open /Volumes/MTeacher* || true; sleep 4; screencapture -x /tmp/hasil/mac-1-dmg.png
+          cp -R /Volumes/MTeacher*/MTeacher.app /Applications/
+          xattr /Applications/MTeacher.app; spctl -a -vv /Applications/MTeacher.app 2>&1 || true
+          open /Applications/MTeacher.app || true; sleep 12; screencapture -x /tmp/hasil/mac-2-buka-pertama.png
+          pgrep -fl MTeacher.app/Contents/MacOS || echo "MTeacher belum berjalan"
+          open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security"; sleep 6; screencapture -x /tmp/hasil/mac-3-privasi.png
+      - name: Pakai aplikasinya sambil direkam
+        run: |
+          osascript -e 'quit app "System Settings"' || true
+          pkill -f MTeacher.app/Contents/MacOS || true
+          # Sama akibatnya dengan menekan Tetap Buka.
+          xattr -dr com.apple.quarantine /Applications/MTeacher.app
+          for v in /Volumes/MTeacher*; do hdiutil detach "$v" || true; done
+          ( i=0; while [ ! -f /tmp/henti ]; do i=$((i+1)); screencapture -x -t jpg /tmp/layar/$(printf %05d $i).jpg; sleep 0.25; done ) &
+          A=$(date +%s); K=0; node tests/desktop/langsung.mjs /Applications/MTeacher.app/Contents/MacOS/MTeacher /tmp/hasil || K=1
+          touch /tmp/henti; B=$(date +%s); wait; N=$(ls /tmp/layar | wc -l); echo "$N gambar dalam $((B-A)) detik"
+          ffmpeg -loglevel error -y -framerate "$(echo "scale=3; $N/($B-$A)" | bc)" -i /tmp/layar/%05d.jpg -vf "scale=1280:-2" -r 15 -c:v libx264 -crf 28 -pix_fmt yuv420p -movflags +faststart /tmp/hasil/rekaman.mp4
+          # Dibuka biasa lewat Finder, tanpa alat uji.
+          open /Applications/MTeacher.app; sleep 12; screencapture -x /tmp/hasil/mac-4-buka-biasa.png; pgrep -fl MTeacher.app/Contents/MacOS | head -2; ls -R ~/MTeacher | head
+          osascript -e 'quit app "MTeacher"'; sleep 5; pgrep -fl MTeacher.app/Contents/MacOS || echo "Tertutup bersih"
+          exit $K
+      - if: always()
+        run: |
+          cd /tmp/hasil; for f in mac-*.png; do sips -Z 1600 "$f" >/dev/null; done; ls -la
+          tar czf /tmp/h.tgz *.png *.mp4 *.pdf 2>/dev/null || true
+          echo "BERKAS-MULAI"; base64 -i /tmp/h.tgz | fold -w 4000; echo; echo "BERKAS-SELESAI"
